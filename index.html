@@ -1167,4 +1167,78 @@ render();
   render();
 })();
 </script>
+<style id="v27">
+.d27{padding:2px 0 24px}.d27 .back{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:6px 0;margin:0 0 6px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+.d27 .k{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--muted);text-transform:uppercase}.d27 h1{font-size:34px;line-height:1.08;letter-spacing:-1.2px;margin:8px 0 14px}
+.d27 .tabs{display:flex;gap:6px;margin:0 0 26px;border-bottom:1px solid var(--line)}.d27 .tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:16px;padding:10px 14px;min-height:44px;margin-bottom:-1px}.d27 .tabs button.on{color:var(--text);border-bottom-color:var(--id-energy)}
+.d27 .big{font-size:44px;font-weight:900;letter-spacing:-2px;line-height:1.05;margin:6px 0}.d27 .big.hl{color:var(--id-brand)}.d27 .sub{font-size:13px;color:var(--muted);line-height:1.5}.d27 .sub b{color:var(--text)}
+.d27 .wb{display:flex;align-items:flex-end;gap:10px;height:128px;margin:18px 0 28px}.d27 .wb div{flex:1;text-align:center}.d27 .wb i{display:block;border-radius:6px 6px 2px 2px;background:var(--line)}.d27 .wb .best i{background:var(--id-energy);box-shadow:0 0 18px color-mix(in srgb,var(--id-energy) 55%,transparent)}.d27 .wb span{display:block;font-size:11px;color:var(--muted);margin-top:6px;font-weight:700}.d27 .wb .best span{color:var(--id-brand)}.d27 .wb em{display:block;font-style:normal;font-size:10px;font-weight:900;color:var(--id-brand);height:14px;margin-bottom:5px;white-space:nowrap}
+.d27 .hrs{display:flex;gap:3px;align-items:flex-end;height:46px;margin-top:14px}.d27 .hrs i{flex:1;border-radius:3px;background:var(--id-energy);min-height:3px}.d27 .hrl{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--muted)}
+.d27 h3{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin:34px 0 4px;font-weight:800}.d27 h3 em{font-style:normal;color:var(--id-brand);letter-spacing:1.4px}
+.d27 .li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}.d27 .li .gl{width:26px;flex:none;display:grid;place-items:center}.d27 .li .gl svg{width:24px;height:24px}.d27 .li b{font-size:16px;display:block}.d27 .li .mid{flex:1;min-width:0}.d27 .li .sp{display:flex;align-items:flex-end;gap:3px;height:26px;width:60px;flex:none}.d27 .li .sp i{flex:1;border-radius:2px;background:currentColor;opacity:.75;min-height:2px}.d27 .li .tr{width:58px;text-align:right;font-weight:900;font-size:14px;flex:none}.d27 .up{color:var(--id-brand)}.d27 .dn{color:#e8782a}
+.d27 .ins{margin-top:28px;font-size:19px;font-weight:800;letter-spacing:-.4px;line-height:1.3}.d27 .ins span{color:var(--id-brand)}
+.d27 .empty{padding:30px 0}.d27 .empty b{display:block;font-size:20px;margin-bottom:8px}.d27 .empty .line{height:6px;border-radius:6px;background:var(--line);margin:16px 0 8px;overflow:hidden}.d27 .empty .line i{display:block;height:100%;background:var(--id-energy);border-radius:6px}
+.d27link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 6px;font:inherit;color:var(--text)}.d27link b{display:block;font-size:15px}.d27link small{color:var(--muted);font-size:12px}.d27link>span:first-child{color:var(--id-brand);display:grid}.d27link>span:first-child svg{width:22px;height:22px}.d27link>span:last-child{margin-left:auto;color:var(--muted);font-size:20px}.d27link .t{flex:1}
+</style>
+<script>
+(function(){
+  const DF=['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado'],DS=['dom','seg','ter','qua','qui','sex','sáb'];
+  const N={week:7,month:30,year:365},PL={week:'Semana',month:'Mês',year:'Ano'},MIN_DAYS=5,COL=['#8b7cf6','#f08a3c','#22b8a0','#c2a400','#e0568a'];
+  let per='month';
+  const p2=n=>String(n).padStart(2,'0');
+  const fmt=ms=>{const m=Math.round(ms/60000),h=Math.floor(m/60);return h?`${h}h ${p2(m%60)}m`:`${m} min`};
+  const valid=()=>(state.sessions||[]).filter(s=>s&&s.ms>0&&!isNaN(+new Date(s.start))&&!isNaN(+new Date(s.end)));
+  const sod=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x};
+  function calc(p){
+    const n=N[p],all=valid(),today=sod(new Date()),t0=+shiftDay(today,-(n-1)),pr0=+shiftDay(today,-(2*n-1)),tE=+shiftDay(today,1);
+    const inR=(s,a,b)=>{const t=+new Date(s.end);return t>=a&&t<b},cur=all.filter(s=>inR(s,t0,tE)),prev=all.filter(s=>inR(s,pr0,t0));
+    const allDays=new Set(all.map(s=>keyDate(new Date(s.end))));
+    const first=all.length?sod(new Date(Math.min(...all.map(s=>+new Date(s.end))))):today;
+    const span=Math.max(1,Math.min(n,Math.round((today-first)/864e5)+1));
+    const cnt=Array(7).fill(0),wd=Array(7).fill(0);
+    for(let i=0;i<span;i++)cnt[shiftDay(today,-i).getDay()]++;
+    cur.forEach(s=>wd[new Date(s.end).getDay()]+=s.ms);
+    const avg=wd.map((v,i)=>v/Math.max(1,cnt[i]));
+    const hr=Array(24).fill(0);
+    cur.forEach(s=>{let a=+new Date(s.start),b=+new Date(s.end);if(b<=a){hr[new Date(b).getHours()]+=s.ms;return}const sp=b-a;let t=a;while(t<b){const d=new Date(t),nx=Math.min(b,+new Date(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours()+1));hr[d.getHours()]+=s.ms*(nx-t)/sp;t=nx}});
+    const tot=hr.reduce((a,b)=>a+b,0);let bw=0,bs=-1;for(let i=0;i<=21;i++){const v=hr[i]+hr[i+1]+hr[i+2];if(v>bs){bs=v;bw=i}}
+    const cats={};cur.forEach(s=>{const c=s.cat||'Outros';(cats[c]??={ms:0,b:Array(7).fill(0)}).ms+=s.ms;const k=Math.min(6,Math.floor((+sod(new Date(s.end))-t0)/864e5/(n/7)));cats[c].b[Math.max(0,k)]+=s.ms});
+    const pc={};prev.forEach(s=>{const c=s.cat||'Outros';pc[c]=(pc[c]||0)+s.ms});
+    const longHist=first<=shiftDay(today,-Math.ceil(n*1.5));
+    const rows=Object.entries(cats).sort((a,b)=>b[1].ms-a[1].ms).slice(0,5).map(([c,o])=>({cat:c,avg:o.ms/span,b:o.b,trend:longHist&&pc[c]>0?Math.round((o.ms/pc[c]-1)*100):null}));
+    return{n,cur,prev,days:allDays.size,avg,hr,tot,bw,bs,rows,curTot:cur.reduce((a,s)=>a+s.ms,0),prevTot:prev.reduce((a,s)=>a+s.ms,0),longHist};
+  }
+  function insight(c){
+    const all=valid(),today=sod(new Date()),mon=shiftDay(today,-((today.getDay()+6)%7)),wk={};
+    all.forEach(s=>{const e=sod(new Date(s.end)),m=+shiftDay(e,-((e.getDay()+6)%7));if(m>=+shiftDay(mon,-77)&&m<=+mon){(wk[m]??={st:0,ex:0});if(s.cat==='Estudos')wk[m].st+=s.ms;if(s.cat==='Atividade física')wk[m].ex++}});
+    const ws=Object.values(wk).filter(w=>w.st>0),A=ws.filter(w=>w.ex>=3),B=ws.filter(w=>w.ex<3);
+    if(ws.length>=6&&A.length>=2&&B.length>=2){const a=A.reduce((x,w)=>x+w.st,0)/A.length,b=B.reduce((x,w)=>x+w.st,0)/B.length,d=Math.round((a/b-1)*100);if(Math.abs(d)>=10)return `Nas semanas em que você treina 3 vezes ou mais, <span>você estuda ${Math.abs(d)}% ${d>0?'mais':'menos'}.</span>`}
+    if(c.longHist&&c.prevTot>0){const d=Math.round((c.curTot/c.prevTot-1)*100);if(Math.abs(d)>=5)return `Você registrou <span>${Math.abs(d)}% ${d>0?'mais':'menos'} tempo</span> que no período anterior.`}
+    return '';
+  }
+  function body(){
+    const c=calc(per);
+    if(c.days<MIN_DAYS)return `<div class="empty"><b>Estamos aprendendo o seu ritmo.</b><p class="sub">Registre sessões no cronômetro em pelo menos ${MIN_DAYS} dias diferentes. A partir daí o INVICTO mostra quando você rende mais, sem números inventados.</p><div class="line"><i style="width:${Math.round(c.days/MIN_DAYS*100)}%"></i></div><p class="sub"><b>${c.days} de ${MIN_DAYS}</b> dias com registro · faltam ${MIN_DAYS-c.days}</p></div>`;
+    if(!c.cur.length)return `<div class="empty"><b>Sem sessões neste período.</b><p class="sub">Escolha outro período acima ou inicie uma sessão no Foco.</p></div>`;
+    const mx=Math.max(...c.avg),bi=c.avg.indexOf(mx),others=c.avg.filter((_,i)=>i!==bi),om=others.reduce((a,b)=>a+b,0)/6,above=om>0?Math.round((mx/om-1)*100):0;
+    const order=[1,2,3,4,5,6,0];
+    const bars=`<div class="wb">${order.map(d=>`<div class="${d===bi?'best':''}"><em>${d===bi?fmt(c.avg[d]):''}</em><i style="height:${Math.max(3,Math.round(c.avg[d]/mx*92))}px"></i><span>${DS[d]}</span></div>`).join('')}</div>`;
+    const hmx=Math.max(...c.hr,1),strip=`<div class="hrs">${c.hr.map(v=>`<i style="height:${Math.max(6,Math.round(v/hmx*100))}%;opacity:${(.18+.82*v/hmx).toFixed(2)}"></i>`).join('')}</div><div class="hrl"><span>0h</span><span>6h</span><span>12h</span><span>18h</span><span>24h</span></div>`;
+    const share=c.tot?Math.round(c.bs/c.tot*100):0,bw=c.bw;
+    const mid=bw+1,when=mid<5?'de madrugada':mid<12?'de manhã':mid<18?'à tarde':'à noite';
+    const rows=c.rows.map((r,i)=>`<div class="li"><span class="gl" style="color:${COL[i%COL.length]}">${ic(catIcon[r.cat]||'target')}</span><div class="mid"><b>${esc(r.cat)}</b><div class="sub">média ${fmt(r.avg)} por dia</div></div><div class="sp" style="color:${COL[i%COL.length]}">${(()=>{const m=Math.max(...r.b,1);return r.b.map(v=>`<i style="height:${Math.max(8,Math.round(v/m*100))}%"></i>`).join('')})()}</div><span class="tr ${r.trend==null||r.trend===0?'':r.trend>0?'up':'dn'}">${r.trend==null?'–':(r.trend===0?'= ':r.trend>0?'▲ ':'▼ ')+Math.abs(r.trend)+'%'}</span></div>`).join('');
+    const ins=insight(c);
+    return `<div class="k">SEU MELHOR DIA</div><div class="big hl">${DF[bi]}</div><div class="sub">média de <b>${fmt(mx)}</b>${above>0?` · ${above}% acima dos outros dias`:''}</div>${bars}
+<div class="k">SEU MELHOR HORÁRIO</div><div class="big">${p2(bw)}h – ${p2(bw+3)}h</div><div class="sub">${share}% do seu foco acontece ${when}</div>${strip}
+<h3>Por atividade <em>${c.longHist?'VS PERÍODO ANTERIOR':''}</em></h3>${rows}${ins?`<div class="ins">${ins}</div>`:''}`;
+  }
+  window.d27Per=p=>{per=p;render()};
+  extraPages10.desempenho27=function(){
+    return `<div class="d27"><button class="back" onclick="go('progress')">‹ Evolução</button><div class="k">DESEMPENHO</div><h1>Quando você<br>rende mais.</h1><div class="tabs">${['week','month','year'].map(p=>`<button class="${p===per?'on':''}" onclick="d27Per('${p}')">${PL[p]}</button>`).join('')}</div>${body()}</div>`;
+  };
+  const link=`<button class="d27link" onclick="go('desempenho27')"><span>${ic('chart')}</span><div class="t"><b>Desempenho</b><small>Seus melhores dias, horários e atividades</small></div><span>›</span></button>`;
+  const evo27=evolution;evolution=function(){return link+evo27()};
+  render();
+})();
+</script>
 </body></html>

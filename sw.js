@@ -1,5 +1,5 @@
 // Invicto — service worker: abre offline e mostra notificações. Sem rastreamento.
-const CACHE = 'invicto-v26';
+const CACHE = 'invicto-v27';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
