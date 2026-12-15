@@ -1400,7 +1400,7 @@ html[data-palette] body .v3calendar .calday{aspect-ratio:1/1!important;height:au
     const today=new Date(),mon=shiftDay(today,-((today.getDay()+6)%7));let wk=0;for(let i=0;i<7;i++)if(dayActive(keyDate(shiftDay(mon,i))))wk++;
     const by={};state.tasks.filter(eligible).forEach(t=>{(by[t.cat]??=[]).push(pct(t))});
     const cats=Object.entries(by).slice(0,4).map(([c,a])=>{const v=Math.round(a.reduce((x,y)=>x+y,0)/a.length);return `<div>${ring(v,62,CC[c]||'var(--id-brand)',v,16)}<span>${esc(c)}</span></div>`}).join('');
-    const hero=`<div class="m30">${ring(p,76,'var(--id-energy)',d+'/'+n,20)}<div><div class="big">${d} de ${n} hoje</div><div class="sb">Semana: ${wk} de 5 dias ativos</div></div></div><div class="c30">${cats}</div>`;
+    const hero=`<div class="m30">${ring(p,76,'var(--id-energy)',p+'%',20)}<div><div class="big">${d} de ${n} hoje</div><div class="sb">Semana: ${wk} de 5 dias ativos</div></div></div><div class="c30">${cats}</div>`;
     return h.replace('<div class="v13summary">',hero+'<div class="v13summary" style="display:none">');
   };
   /* Evolução */
@@ -1611,7 +1611,7 @@ html[data-palette] body .f36 .v10dial{width:min(58vw,210px)!important;height:min
     const s=igniteDaily8(),tasks=s.tasks,next=tasks.find(t=>!done(t)),r=rank(),st=streak(),best=bestStreak(),name=esc((state.profile.name||'').split(' ')[0]);
     const hr=new Date().getHours(),hi=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
     const xpP=r.next>r.min?Math.round((state.xp-r.min)/(r.next-r.min)*100):100;
-    const date=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).replace(', ',' · ');
+    const date=new Intl.DateTimeFormat('pt-BR',{weekday:'short',day:'numeric',month:'short'}).format(new Date()).replace(/\./g,'').replace(', ',' · ');
     const y=keyDate(shiftDay(new Date(),-1)),mt=msOf(today()),my=msOf(y),dif=Math.round((mt-my)/60000);
     const ym=daySessions(y).filter(x=>x.cat==='Estudos').reduce((a,x)=>a+x.ms,0);
     let say;
@@ -1745,7 +1745,7 @@ ${rel.length?`<h3>O que puxa esse objetivo</h3>${rel.map(t=>`<div class="row"><b
     const head=`<div class="p37"><button class="av" style="--t:${xpP};border:0;cursor:pointer" onclick="editProfile()" aria-label="Alterar foto de perfil">${typeof ownFace==='function'?ownFace('profileavatar'):''}</button><h2>${esc(state.profile.name||'')}</h2><div class="sb">Nível ${r.level} · ${esc(r.name)} · ${state.xp} XP</div><div class="sb">${r.next>r.min?`${r.next-state.xp} XP para ${esc(r.nextName)}`:'Nível máximo'}</div><button class="lk" style="background:none;border:0;color:var(--id-brand);font:inherit;font-weight:800;font-size:13px;padding:12px 0" onclick="editProfile()">Editar perfil</button></div>`;
     return head+pf37()};
   /* ---------- FOCO: comparação ---------- */
-  const mi37=extraPages10.mission10;extraPages10.mission10=function(){const h=mi37(),mt=msOf(today()),my=msOf(keyDate(shiftDay(new Date(),-1)));return h.replace('<div class="f36">',`<div class="f36"><div class="fo37">Todas as atividades · hoje <b>${fm(mt)}</b> · ontem ${fm(my)}</div>`)};
+  const mi37=extraPages10.mission10;extraPages10.mission10=function(){return mi37()};
   /* ---------- MOVIMENTO ---------- */
   window.burst37=function(){try{navigator.vibrate&&navigator.vibrate([60,40,120])}catch(e){}const cs=['#d8fa56','#ff7a2f','#ffd38a','#ffffff','#6fd3ff'];for(let i=0;i<34;i++){const d=document.createElement('i');d.className='conf37';d.style.background=cs[i%5];d.style.setProperty('--x',(Math.random()*360-180)+'px');d.style.setProperty('--y',(Math.random()*-260-40)+'px');d.style.animationDelay=(Math.random()*.15)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),1700)}};
   function anim37(){document.querySelectorAll('[data-cu]').forEach(el=>{const to=+el.dataset.cu,sfx=el.dataset.sfx;if(!(to>0)||el.dataset.done)return;el.dataset.done=1;const keep=el.innerHTML;if(sfx)return;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(t0)});
@@ -1815,4 +1815,17 @@ ${msg?`<div class="msg ${ok?'ok':''}">${esc(msg)}</div>`:''}<button class="ln" o
   render();
 })();
 </script>
+<style id="v39">
+#app:has(.m30) .heading p,#app:has(.m30) .heading .eyebrow,#app:has(.m30) input[placeholder^="Buscar metas"]{display:none!important}
+#app:has(.m30) .heading{margin-bottom:10px!important}
+.c30{align-items:flex-start}.c30>div{flex:1;min-width:0}.c30 span{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.15;text-align:center;font-size:11px!important;display:block}
+html[data-palette] body .v3calendar .calday b{display:block!important;justify-self:center!important;align-self:center!important;width:auto!important;text-align:center!important;margin:0!important;line-height:1!important}html[data-palette] body .v3calendar .calday{justify-items:center!important;align-content:center!important;grid-template-columns:1fr!important}
+html[data-palette] body .v12groupart{display:none!important}
+html[data-palette] body .v12groupsgrid{display:block!important;margin:6px 0 20px!important}
+html[data-palette] body .v12groupcard{display:block!important;width:100%!important;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:16px 0!important;min-height:0!important;height:auto!important;aspect-ratio:auto!important}
+html[data-palette] body .v12groupcopy{display:block!important;padding:0!important;min-height:0!important;height:auto!important}html[data-palette] body .v12groupcopy>*{margin:0 0 8px!important}html[data-palette] body .v12groupcopy .v12cardmeta{display:flex!important;justify-content:space-between!important;gap:12px}
+html[data-palette] body .toolgrid{grid-template-columns:1fr!important;gap:0!important}html[data-palette] body .toolcard,html[data-palette] body .card.toolcard{background:transparent!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;box-shadow:none!important;padding:20px 0!important}
+html[data-palette] body .pulse9{background:none!important;border:0!important;box-shadow:none!important;padding:18px 0!important}html[data-palette] body .pulse9mark{display:none!important}html[data-palette] body .pulse9times{display:flex!important;flex-wrap:wrap;gap:6px 14px}
+html[data-palette] body .toolcard .sectionhead{margin-bottom:4px!important}html[data-palette] body .toolcard p{margin-top:4px!important}html[data-palette] body .toolcard h2{margin:2px 0 0!important}
+</style>
 </body></html>
