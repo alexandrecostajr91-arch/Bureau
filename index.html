@@ -1756,4 +1756,63 @@ ${rel.length?`<h3>O que puxa esse objetivo</h3>${rel.map(t=>`<div class="row"><b
   render();
 })();
 </script>
+<style id="v38">
+.a38{animation:rise37 .4s both;padding-bottom:20px}.a38 .k{font-size:10.5px;letter-spacing:2px;font-weight:800;color:var(--muted)}.a38 h1{font-size:28px;letter-spacing:-1px;line-height:1.1;margin:6px 0 8px}.a38 h1 span{color:var(--id-brand)}.a38 .sb{font-size:13px;color:var(--muted);line-height:1.4}
+.a38 .tg{display:flex;gap:8px;margin:20px 0 6px}.a38 .tg button{border:0;border-radius:99px;padding:8px 15px;font:inherit;font-weight:800;font-size:13px;background:var(--panel2);color:var(--muted)}.a38 .tg .on{background:var(--text);color:var(--bg)}
+.a38 label{display:block;font-size:12px;color:var(--muted);margin-top:18px}.a38 input{display:block;width:100%;background:none!important;border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;padding:8px 0!important;font:inherit;font-size:16px;color:var(--text)!important;outline:0}.a38 input:focus{border-bottom-color:var(--id-brand)!important}
+.a38 .go{display:block;width:100%;margin-top:26px;background:var(--id-energy,#d8fa56);color:#12160c;font:inherit;font-weight:900;font-size:15px;border:0;border-radius:99px;padding:15px;box-shadow:0 8px 26px color-mix(in srgb,var(--id-energy,#d8fa56) 35%,transparent)}.a38 .go[disabled]{opacity:.6}
+.a38 .ln{background:none;border:0;color:var(--id-brand);font:inherit;font-weight:700;font-size:13px;padding:12px 0}.a38 .msg{margin-top:16px;font-size:13px;line-height:1.4;color:#ffb070}.a38 .msg.ok{color:var(--id-brand)}.a38 .skip{display:block;text-align:center;margin-top:8px}
+.c38 h3{font-size:11px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin:26px 0 8px}.c38 .sb{font-size:13px;color:var(--muted);line-height:1.4}.c38 .bt{display:inline-block;border:0;background:var(--panel2);color:var(--text);border-radius:99px;padding:9px 15px;font:inherit;font-weight:800;font-size:13px;margin:10px 8px 0 0}
+.t38{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding:6px 0 2px}.t38 button{background:none;border:0;color:var(--id-brand);font:inherit;font-weight:800;font-size:12px}
+</style>
+<script>
+(function(){
+  const URL_='https://kgfofthcgjdybgxfgeij.supabase.co',KEY='sb_publishable_Z3TjiS4SFQmGQkWXSpta8g_NilSmkvz',SK='invicto-proto-v10',AK='inv-auth37',MK='inv-meta37',BK='inv-backup37';
+  const rd=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},wr=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch{}};
+  const hsh=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return s.length+':'+h};
+  const loc=()=>localStorage.getItem(SK)||'';
+  let busy=false,mode='in',msg='',ok=false,last='';
+  const PT=m=>{m=String(m||'');return /Invalid login/i.test(m)?'E-mail ou senha incorretos.':/already registered|already been registered/i.test(m)?'Este e-mail já tem conta. Use "Entrar" ou "Esqueci a senha".':/at least 6/i.test(m)?'A senha precisa ter pelo menos 6 caracteres.':/rate limit|too many/i.test(m)?'Muitas tentativas. Espere alguns minutos e tente de novo.':/not confirmed/i.test(m)?'Confirme seu e-mail pelo link que enviamos e depois entre.':/valid email|invalid format/i.test(m)?'Digite um e-mail válido.':/signups? (not allowed|are disabled)/i.test(m)?'Novos cadastros estão fechados.':/fetch|network|abort/i.test(m)?'Sem internet agora. Tente de novo.':m||'Algo deu errado. Tente de novo.'};
+  async function api(path,o={},tok){const c=new AbortController(),t=setTimeout(()=>c.abort(),15000);try{const r=await fetch(URL_+path,{...o,headers:{apikey:KEY,'Content-Type':'application/json',Authorization:'Bearer '+(tok||KEY),...(o.headers||{})},signal:c.signal});let j=null;const tx=await r.text();try{j=tx?JSON.parse(tx):null}catch{}return {ok:r.ok,status:r.status,j}}catch(e){return {ok:false,status:0,j:{msg:String(e&&e.message||e)}}}finally{clearTimeout(t)}}
+  const saveSess=j=>{const a={access:j.access_token,refresh:j.refresh_token,exp:Math.floor(Date.now()/1000)+(j.expires_in||3600),uid:(j.user||{}).id||(rd(AK)||{}).uid,email:(j.user||{}).email||(rd(AK)||{}).email};wr(AK,a);return a};
+  async function sess(){let a=rd(AK);if(!a)return null;if(a.exp-60>Date.now()/1000)return a;const r=await api('/auth/v1/token?grant_type=refresh_token',{method:'POST',body:JSON.stringify({refresh_token:a.refresh})});if(r.ok&&r.j&&r.j.access_token)return saveSess(r.j);if(r.status>=400&&r.status<500){wr(AK,null)}return null}
+  async function pull(a){const r=await api('/rest/v1/invicto_state?select=data,updated_at&user_id=eq.'+a.uid,{},a.access);if(!r.ok)return {err:true};return {row:(r.j&&r.j[0])||null}}
+  async function push(a){const s=loc();if(!s)return false;let data;try{data=JSON.parse(s)}catch{return false}const now=new Date().toISOString();const r=await api('/rest/v1/invicto_state?on_conflict=user_id',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({user_id:a.uid,data,updated_at:now})},a.access);if(r.ok){wr(MK,{at:now,h:hsh(s)});last=now;return true}return false}
+  function applyRemote(row){try{wr(BK,{at:new Date().toISOString(),d:loc()})}catch{}const d=row.data;state=d;try{timer=state.timer}catch{}try{persist()}catch{localStorage.setItem(SK,JSON.stringify(d))}wr(MK,{at:row.updated_at,h:hsh(loc())});location.reload()}
+  window.syncNow37=async function(quiet){if(busy)return;const a=await sess();if(!a){if(!quiet)toast('Entre na sua conta primeiro.');return}busy=true;try{const p=await pull(a);if(p.err){if(!quiet)toast('Não consegui falar com a nuvem agora.');return}const m=rd(MK),h=hsh(loc());
+      if(!p.row){const o=await push(a);if(!quiet)toast(o?'Dados enviados para a nuvem.':'Não consegui enviar. Tente de novo.');return}
+      const remoteNewer=!m||p.row.updated_at>m.at,localChanged=!m||m.h!==h;
+      if(!m||(remoteNewer&&localChanged)){choose(p.row);return}
+      if(remoteNewer){applyRemote(p.row);return}
+      if(localChanged){const o=await push(a);if(!quiet)toast(o?'Sincronizado.':'Não consegui enviar. Tente de novo.');return}
+      if(!quiet)toast('Tudo sincronizado.')
+    }finally{busy=false;if(page==='profile'||page==='login37')render()}};
+  function choose(row){modal('Seus dados',`<p class="tiny">Existem dados salvos na nuvem (de ${esc(new Date(row.updated_at).toLocaleString('pt-BR'))}) e dados diferentes neste aparelho. Qual manter?</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:14px"><button class="primary" onclick="useCloud37()">Usar os da nuvem</button><button class="secondary" onclick="useDevice37()">Usar os deste aparelho</button></div><p class="tiny" style="margin-top:12px">Antes de trocar, uma cópia do que for substituído fica guardada neste aparelho.</p>`);window.__row37=row}
+  window.useCloud37=function(){closeModal();applyRemote(window.__row37)};
+  window.useDevice37=async function(){closeModal();const a=await sess();if(!a)return;const o=await push(a);toast(o?'Os dados deste aparelho foram para a nuvem.':'Não consegui enviar.');render()};
+  window.authMode37=function(m){mode=m;msg='';render()};
+  window.authSubmit37=async function(e){e.preventDefault();if(busy)return;const f=new FormData(e.target),email=String(f.get('e')).trim(),pw=String(f.get('p'));busy=true;msg='';ok=false;render();
+    try{const r=await api(mode==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email,password:pw})});
+      if(r.ok&&r.j&&r.j.access_token){saveSess(r.j);busy=false;toast('Conta conectada.');go('profile');syncNow37();return}
+      if(r.ok&&mode==='up'){msg='Conta criada. Confirme seu e-mail pelo link que enviamos e depois toque em "Entrar".';ok=true;mode='in'}
+      else msg=PT((r.j&&(r.j.msg||r.j.error_description||r.j.message))||'')}
+    finally{busy=false;render()}};
+  window.authReset37=async function(){const el=document.querySelector('.a38 input[name=e]'),email=el?el.value.trim():'';if(!email){msg='Digite seu e-mail acima e toque de novo.';ok=false;render();return}const r=await api('/auth/v1/recover',{method:'POST',body:JSON.stringify({email})});msg=r.ok?'Se esse e-mail tem conta, enviamos um link para criar uma nova senha.':PT((r.j&&(r.j.msg||r.j.message))||'');ok=r.ok;render()};
+  window.authOut37=function(){if(!confirm('Sair da conta? Os dados continuam salvos neste aparelho.'))return;wr(AK,null);wr(MK,null);toast('Você saiu da conta.');render()};
+  extraPages10.login37=function(){const a=rd(AK);if(a)return `<div class="a38"><div class="k">CONTA</div><h1>Você está <span>conectado</span>.</h1><div class="sb">${esc(a.email||'')}</div><button class="go" onclick="syncNow37()">Sincronizar agora</button><button class="ln" onclick="go('profile')">Voltar ao perfil</button></div>`;
+    return `<div class="a38"><div class="k">INVICTO</div><h1>1% melhor<br><span>a cada dia.</span></h1><div class="sb">Entre para guardar sua evolução na nuvem e usar em qualquer aparelho. Seus dados deste aparelho continuam aqui.</div>
+<div class="tg"><button class="${mode==='in'?'on':''}" onclick="authMode37('in')">Entrar</button><button class="${mode==='up'?'on':''}" onclick="authMode37('up')">Criar conta</button></div>
+<form onsubmit="authSubmit37(event)"><label>E-mail</label><input name="e" type="email" autocomplete="email" required><label>Senha</label><input name="p" type="password" autocomplete="${mode==='up'?'new-password':'current-password'}" minlength="6" required><button class="go" ${busy?'disabled':''}>${busy?'Aguarde…':mode==='up'?'Criar conta':'Entrar'}</button></form>
+${msg?`<div class="msg ${ok?'ok':''}">${esc(msg)}</div>`:''}<button class="ln" onclick="authReset37()">Esqueci a senha</button><button class="ln skip" onclick="go('today')">Agora não</button></div>`};
+  /* Perfil: conta e nuvem */
+  const pf38=profile;profile=function(){const a=rd(AK),m=rd(MK);const box=a?`<div class="c38"><h3>Conta e nuvem</h3><div class="sb">Conectado como <b style="color:var(--text)">${esc(a.email||'')}</b>.<br>${m?'Última sincronização: '+esc(new Date(m.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})):'Ainda não sincronizado.'}</div><button class="bt" onclick="syncNow37()">Sincronizar agora</button><button class="bt" onclick="authOut37()">Sair</button></div>`:`<div class="c38"><h3>Conta e nuvem</h3><div class="sb">Entre para guardar seus dados na nuvem e usar o Invicto em mais de um aparelho.</div><button class="bt" style="background:var(--id-energy,#d8fa56);color:#12160c" onclick="go('login37')">Entrar ou criar conta</button></div>`;return pf38()+box};
+  /* Hoje: aviso discreto */
+  const d38=dashboard;dashboard=function(){const h=d38();if(rd(AK))return h;return h.replace('<div class="h37">','<div class="h37"><div class="t38"><span>Seus dados estão só neste aparelho.</span><button onclick="go(\'login37\')">Entrar ›</button></div>')};
+  /* Sincronização automática */
+  async function auto(){const a=rd(AK);if(!a||busy)return;const m=rd(MK),h=hsh(loc());if(m&&m.h===h)return;await syncNow37(true)}
+  setInterval(auto,25000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')auto();else syncNow37(true)});
+  setTimeout(()=>{if(rd(AK))syncNow37(true)},1500);
+  render();
+})();
+</script>
 </body></html>
