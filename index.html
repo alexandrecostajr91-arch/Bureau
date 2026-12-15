@@ -1343,4 +1343,33 @@ render();
   render();
 })();
 </script>
+<style id="v29">
+/* V29 · telas sem caixinhas com borda */
+#app input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]):not([type=color]),#app select{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;padding-left:0!important}
+#app .secondary:not(.keepbox),#app .goedit{background:none!important;border:0!important;box-shadow:none!important;color:var(--id-brand)!important;padding-left:0!important;padding-right:0!important;font-weight:800}
+/* Foco */
+.v10hero.v10focus{background:none!important;box-shadow:none!important;color:var(--text)!important;padding:0!important;border-radius:0!important;margin:6px 0 24px!important;display:block!important;text-align:center}
+.v10focus,.v10focus *:not(button):not(button *){color:var(--text)!important}.v10focus .v10dial{box-shadow:none!important;background:none!important;border-color:var(--id-energy)!important}
+.v10focus button.primary{color:#12160c!important;background:var(--id-energy)!important}
+.h25grid>*{background:none!important;border:0!important;border-radius:0!important;padding:0 0 0 14px!important;box-shadow:none!important}.h25grid>*:first-child{padding-left:0!important}.h25grid>*+*{border-left:1px solid var(--line)!important}.h25grid b,.h25grid strong{font-size:26px!important;letter-spacing:-1px}
+/* Perfil */
+.ex20rank{background:none!important;border-radius:0!important;padding:6px 0!important;color:var(--text)!important;border-bottom:1px solid var(--line)}.ex20rank h2,.ex20rank p,.ex20rank small,.ex20rank b{color:var(--text)!important}.ex20rank .ex20rankbar{background:var(--line)!important}.ex20rank .ex20link{color:var(--id-brand)!important}
+.ex20medal,.ex20medal.unearned{background:none!important;border:0!important}
+/* Grupos */
+.v12groupcard{background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:0!important;margin:0 0 22px!important}.v12groupcard .v12groupart{height:84px!important;border-radius:16px!important}.v12groupcard .v12groupcopy{padding:12px 0 0!important}
+
+html[data-palette] body .v10hero.v10focus{background:none!important;background-image:none!important;box-shadow:none!important;border-radius:0!important;padding:0!important}
+html[data-palette] body .v10focus :is(p,small,h2,b,.v10dial div){color:var(--text)!important}html[data-palette] body .v10focus small,html[data-palette] body .v10focus p{color:var(--muted)!important}
+html[data-palette] body .v10focus .v10dial{background:none!important;box-shadow:none!important;border:6px solid var(--id-energy)!important}
+html[data-palette] body .v10focus .secondary{background:none!important;color:var(--id-brand)!important;border:0!important}
+html[data-palette] body .v10focus .primary{background:var(--id-energy)!important;color:#12160c!important}
+.pulse9{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:8px 0!important;border-bottom:1px solid var(--line)!important}
+.v3calendar .calday{background:none!important;border:0!important;box-shadow:none!important;border-radius:50%!important}.v3calendar .calday.today,.v3calendar .calday.sel,.v3calendar .calday.selected,.v3calendar .calday.active,.v3calendar .calday.on{box-shadow:inset 0 0 0 2px var(--id-energy)!important}
+.ex20rank .ex20darklabel{color:var(--id-brand)!important}
+
+html[data-palette] body .v10focus .v10dial{margin:14px auto!important;width:min(78vw,260px)!important;height:min(78vw,260px)!important;display:grid!important;place-items:center}
+html[data-palette] body .v10focus .actions{justify-content:center;margin-top:12px}
+html[data-palette] body section.pulse9,html[data-palette] body .pulse9 *{background:none!important;box-shadow:none!important}html[data-palette] body section.pulse9{border:0!important;border-bottom:1px solid var(--line)!important;border-radius:0!important}html[data-palette] body .pulse9 .tile{background:var(--panel2)!important}
+html[data-palette] body .v12groupcard,html[data-palette] body .v12groupcard .v12groupcopy,html[data-palette] body .v12groupcard .v12groupcopy *{background:none!important;box-shadow:none!important}
+</style>
 </body></html>
