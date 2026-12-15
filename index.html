@@ -1475,4 +1475,53 @@ html[data-palette] body .v10focus h2{margin:6px 0 18px!important}html[data-palet
   render();
 })();
 </script>
+<style id="v35">
+html[data-palette] body .v10focus .v10dial{width:min(62vw,228px)!important;height:min(62vw,228px)!important}
+.h25grid b,.h25grid strong{font-size:17px!important}.h25grid small{font-size:12px!important}
+.s35{padding:20px 0 6px;border-bottom:1px solid var(--line)}.s35 .k{font-size:10.5px;letter-spacing:1.8px;font-weight:800;color:var(--id-brand);text-transform:uppercase}.s35 h2{font-size:19px;line-height:1.2;letter-spacing:-.4px;margin:6px 0 4px}.s35 p{font-size:13px;color:var(--muted);margin:0 0 10px}
+.s35 .big{font-size:32px;font-weight:900;letter-spacing:-1.3px;line-height:1}.s35 .big small{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:0}.s35 .ar{color:var(--id-brand);font-weight:900;margin:0 4px}
+.s35 .row{display:flex;gap:10px;align-items:center;margin-top:14px}.s35 .go{background:var(--id-energy);color:#12160c;border:0;border-radius:99px;font:inherit;font-weight:900;font-size:14px;padding:12px 20px}.s35 .no{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:13px;padding:12px 6px}
+.s35 .ln{height:4px;border-radius:4px;background:var(--line);margin:12px 0 4px;overflow:hidden}.s35 .ln i{display:block;height:100%;background:var(--id-energy);border-radius:4px}
+</style>
+<script>
+(function(){
+  const UN=['km','min','páginas','questões'],CATS=['Estudos','Leitura','Atividade física'];
+  const sd=()=>{const v=v10();return v.stretch35??={cur:null,snooze:{},done:[]}};
+  const fn=n=>String(Number(n.toFixed(2))).replace('.',',');
+  function inc(t){const n=Number(t.target);if(t.unit==='km')return n<5?1:Math.max(.5,Math.round(n*.1*2)/2);if(t.unit==='min')return Math.min(30,Math.max(5,Math.round(n*.1/5)*5));return Math.max(1,Math.round(n*.1))}
+  function streakDays(t){let n=0;for(let i=1;i<=30;i++){const k=keyDate(shiftDay(new Date(),-i)),c=(state.cycles||[]).find(x=>x.id===t.id&&x.period===k);if(c&&c.done&&c.progress>=c.target*0.999)n++;else break}return n}
+  function candidate(){
+    const s=sd(),today=keyDate();
+    for(const t of state.tasks){
+      if(!eligible(t)||t.schedule!=='Diária'||t.proof==='Check-in'||!UN.includes(t.unit)||!CATS.includes(t.cat))continue;
+      if((s.snooze[t.id]||'')>today)continue;
+      if(streakDays(t)<7)continue;
+      return {t,target:Number((Number(t.target)+inc(t)).toFixed(2)),days:streakDays(t)};
+    }
+    return null;
+  }
+  window.stretchAccept35=function(id,target){const t=state.tasks.find(x=>x.id===id);if(!t)return;sd().cur={id,date:keyDate(),target,base:t.target};save();toast('Desafio aceito. Vamos além!');render()};
+  window.stretchSnooze35=function(id){sd().snooze[id]=keyDate(shiftDay(new Date(),3));save();render()};
+  window.stretchKeep35=function(id,target){const t=state.tasks.find(x=>x.id===id);if(!t)return;t.target=target;sd().cur=null;save();toast('Nova meta: '+fn(target)+' '+t.unit+'.');render()};
+  window.stretchDrop35=function(){sd().cur=null;save();render()};
+  function card(){
+    const s=sd(),today=keyDate();
+    if(s.cur&&s.cur.date!==today)s.cur=null;
+    if(s.cur){
+      const t=state.tasks.find(x=>x.id===s.cur.id);if(!t){s.cur=null;return ''}
+      const tg=s.cur.target,got=t.progress>=tg;
+      if(got&&!s.cur.celebrated){s.cur.celebrated=true;s.done.push({id:t.id,date:today,target:tg});save();setTimeout(()=>{try{toast('Desafio cumprido! '+fn(tg)+' '+t.unit+'. Você foi além.')}catch(e){}},300)}
+      if(got)return `<div class="s35"><div class="k">🔥 Desafio cumprido</div><h2>${fn(tg)} ${esc(t.unit)} em ${esc(t.name)}.</h2><p>Você foi além do que combinou consigo mesmo. Quer transformar isso na sua nova meta diária?</p><div class="row"><button class="go" onclick="stretchKeep35(${t.id},${tg})">Nova meta: ${fn(tg)} ${esc(t.unit)}</button><button class="no" onclick="stretchDrop35()">Só por hoje</button></div></div>`;
+      const left=Math.max(0,tg-t.progress);
+      return `<div class="s35"><div class="k">🔥 Desafio de hoje</div><h2>${esc(t.name)}: ${fn(tg)} ${esc(t.unit)}</h2><p>Faltam <b style="color:var(--text)">${fn(left)} ${esc(t.unit)}</b>. Registre o que fizer; a meta normal continua valendo.</p><div class="ln"><i style="width:${Math.min(100,Math.round(t.progress/tg*100))}%"></i></div><div class="row" style="margin-top:8px"><button class="go" onclick="proof(${t.id})">Registrar</button><button class="no" onclick="stretchDrop35()">Desistir</button></div></div>`;
+    }
+    const c=candidate();if(!c)return '';
+    const t=c.t;
+    return `<div class="s35"><div class="k">🔥 Desafio · vá além</div><h2>${c.days} dias seguidos: ${esc(t.name)}.</h2><p>Você já domina essa meta. Hoje, tente um pouco mais.</p><div class="big">${fn(Number(t.target))} ${esc(t.unit)} <span class="ar">→</span>${fn(c.target)} ${esc(t.unit)} <small>só +${fn(c.target-Number(t.target))}</small></div><div class="row"><button class="go" onclick="stretchAccept35(${t.id},${c.target})">Topo o desafio</button><button class="no" onclick="stretchSnooze35(${t.id})">Agora não</button></div></div>`;
+  }
+  const d35=dashboard;dashboard=function(){const h=d35(),c=card();return c?h.replace(/(<button class="cta"[\s\S]*?<\/button>)/,'$1'+c):h};
+  window.stretchCard35=card;
+  render();
+})();
+</script>
 </body></html>
