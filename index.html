@@ -1828,4 +1828,22 @@ html[data-palette] body .toolgrid{grid-template-columns:1fr!important;gap:0!impo
 html[data-palette] body .pulse9{background:none!important;border:0!important;box-shadow:none!important;padding:18px 0!important}html[data-palette] body .pulse9mark{display:none!important}html[data-palette] body .pulse9times{display:flex!important;flex-wrap:wrap;gap:6px 14px}
 html[data-palette] body .toolcard .sectionhead{margin-bottom:4px!important}html[data-palette] body .toolcard p{margin-top:4px!important}html[data-palette] body .toolcard h2{margin:2px 0 0!important}
 </style>
+<script>
+(function(){
+  /* V40 · editar meta: sessão pausada não bloqueia; meta de grupo pode virar pessoal */
+  const cg=configureGoal;
+  function openPersonal(id){const t=state.tasks.find(x=>x.id===id);if(!t)return;editingGoal=id;goalStep=0;goalDraft=structuredClone(t);goalWizard()}
+  window.personalGoal40=function(id){const t=state.tasks.find(x=>x.id===id);if(!t)return;if(timer.id===id&&timer.start){closeModal();return toast('Pause o cronômetro antes. A sessão fica guardada.')}
+    const g=state.groups.find(g=>g.id===t.groupOwnerId),q=g&&(g.goals||[]).find(q=>q.id===t.groupGoalId);if(q)q.taskId=null;delete t.groupGoalId;delete t.groupOwnerId;persist();closeModal();openPersonal(id)};
+  window.groupGoalEdit40=function(id){const t=state.tasks.find(x=>x.id===id);closeModal();if(t&&t.groupOwnerId)groupGoalForm6(t.groupOwnerId,t.groupGoalId)};
+  configureGoal=function(id){
+    const t=state.tasks.find(x=>x.id===id);
+    if(t&&timer.id===id&&timer.start)return toast('O cronômetro desta meta está rodando. Pause a sessão e tente de novo; ela fica guardada.');
+    if(t&&t.groupGoalId){const g=state.groups.find(g=>g.id===t.groupOwnerId);
+      modal('Meta de grupo',`<p>Esta meta pertence ao grupo <b>${esc(g?g.name:'')}</b>, e o grupo define o período, a quantidade e os dias.</p><p class="tiny" style="margin-top:10px">Se quiser ajustar do seu jeito, você pode torná-la uma meta só sua. Seu histórico e a sessão pausada continuam guardados.</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button class="primary" onclick="personalGoal40(${id})">Tornar meta pessoal e editar</button><button class="secondary" onclick="groupGoalEdit40(${id})">Ver regras do grupo</button></div>`);return}
+    if(t&&timer.id===id&&timer.elapsed>0){openPersonal(id);return}
+    return cg(id);
+  };
+})();
+</script>
 </body></html>
