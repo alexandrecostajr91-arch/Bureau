@@ -1524,4 +1524,25 @@ html[data-palette] body .v10focus .v10dial{width:min(62vw,228px)!important;heigh
   render();
 })();
 </script>
+<style id="v36">
+.f36 .heading p{display:none!important}.f36 .heading{margin-bottom:6px!important}
+.f36 .h26tabs button{font-size:14px!important;padding:8px 14px!important;min-height:40px!important}
+html[data-palette] body .f36 .v10dial{width:min(58vw,210px)!important;height:min(58vw,210px)!important}
+.f36 .v10section{margin-top:22px!important}
+</style>
+<script>
+(function(){
+  /* V36 · Foco mais limpo: sem estatísticas repetidas (ficam em Desempenho) e sem lista de compromissos (já está na Hoje) */
+  const m=extraPages10.mission10;
+  extraPages10.mission10=function(){
+    const t=document.createElement('template');t.innerHTML=m();
+    t.content.querySelectorAll('section.v10section').forEach(s=>{const h=(s.querySelector('h2')||{}).textContent||'';if(/Horas por atividade|Próximos compromissos/.test(h))s.remove()});
+    t.content.querySelectorAll('.h25stats').forEach(e=>e.remove());
+    t.content.querySelectorAll('.v10focus > small').forEach(e=>e.remove());
+    t.content.querySelectorAll('.v10focus > p').forEach(e=>{if(!/^Depois|Matéria/.test(e.textContent.trim()))e.remove()});
+    return `<div class="f36">${t.innerHTML}</div>`;
+  };
+  render();
+})();
+</script>
 </body></html>
