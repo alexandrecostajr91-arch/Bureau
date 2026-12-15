@@ -967,6 +967,12 @@ render();
 .h25pick span{min-width:0;overflow-wrap:anywhere}.h25pick small{display:block;color:var(--muted);font-size:12px}.h25pick b{font-weight:700}
 .h25pick em{font-style:normal;font-weight:800;color:var(--text);white-space:nowrap}
 .h25bk{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.h26tabs{display:flex;gap:6px;overflow-x:auto;margin:2px -4px 14px;padding:2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.h26tabs::-webkit-scrollbar{display:none}
+.h26tabs button{flex:0 0 auto;max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;font-size:16px;min-height:44px;padding:10px 16px;border-radius:99px;transition:background .15s,color .15s}
+.h26tabs button.on{background:#d8fa56;color:#20261a;font-weight:800}
+.h26tabs button.off{opacity:.4}
+.h26tabs button.plus{color:var(--text);padding:10px 14px;font-size:20px}
 @media(max-width:420px){.h25grid b{font-size:18px}}
 </style>
 <script>
@@ -1077,7 +1083,9 @@ render();
     const stats=byDisc();
     const rows=n?list.map((q,i)=>{const r=stats.get(q.name)||{ms:0,n:0};return row10('book',q.name,`${hm(r.ms)} · ${r.n} ${r.n===1?'sessão':'sessões'}`,i===curIdx()?'<span class="h25tag">DA VEZ</span>':'')}).join(''):empty10('Cadastre as matérias na ordem em que quer estudar. Ao encerrar cada sessão, o ciclo avança e, depois da última, volta para a primeira.');
     const next=state.tasks.filter(x=>eligible(x)&&!done(x));
-    const pick=`<button class="h25pick" onclick="f26Pick()"><span><small>Atividade em foco</small><b>${esc(cur?cur.name:'Nenhuma atividade com cronômetro')}</b>${cur?' · '+esc(cur.cat):''}</span><em>Trocar</em></button>`;
+    const tabs=state.tasks.filter(isTimerTask),on=x=>cur&&cur.id===x.id;
+    const pick=`<div class="h26tabs" role="tablist">${tabs.map(x=>`<button role="tab" aria-selected="${on(x)}" class="${on(x)?'on':''}${act&&!on(x)?' off':''}" onclick="f26Use(${x.id})">${esc(x.name)}</button>`).join('')}<button class="plus" aria-label="Nova atividade" onclick="f26New()">＋</button></div>`;
+    setTimeout(()=>{const c=document.querySelector('.h26tabs'),e=c&&c.querySelector('.on');if(c&&e)c.scrollLeft=e.offsetLeft-(c.clientWidth-e.clientWidth)/2},30);
     return head10('FOCUS · MODO MISSÃO','Uma coisa de cada vez.','Proteja sua atenção. O próximo passo é o que importa.')
       +pick
       +`<div class="v10hero v10focus"><small>${label}</small><h2>${title}</h2><div class="v10dial"><div><b id="missionClock10">${fmt(timeMs())}</b><small>TEMPO LÍQUIDO</small></div></div><p>${note}</p><div class="actions">${acts}</div></div>`
@@ -1115,7 +1123,7 @@ render();
     const rows=list.map(x=>row10(catIcon[x.cat]||x.icon||'clock',x.name,x.cat+' · '+progressText(x),cur&&cur.id===x.id?'<span class="h25tag">EM FOCO</span>':action10('Usar','f26Use('+x.id+')','arrow'))).join('')||empty10('Nenhuma meta com cronômetro ativa hoje. Crie uma abaixo.');
     modal('Qual atividade você vai cronometrar?',`${rows}<div class="h25modalbtns">${action10('Nova atividade','f26New()','plus',true)}</div>`);
   };
-  window.f26Use=function(id){if(active())return;v10().focus26={taskId:id};save();closeModal();render()};
+  window.f26Use=function(id){if(active())return toast('Encerre ou descarte a sessão atual para trocar de atividade.');v10().focus26={taskId:id};save();closeModal();render()};
   window.f26New=function(){
     const cats=['Atividade física',...Object.keys(catIcon).filter(k=>k!=='Atividade física')];
     modal('Nova atividade com cronômetro',`<form onsubmit="f26Create(event)">${field('Nome','<input name="name" maxlength="60" required placeholder="Ex.: Treino, Corrida, Meditação">')}${field('Categoria',`<select name="cat">${opt(cats)}</select>`)}${field('Meta por dia (minutos)','<input name="target" type="number" min="1" step="1" value="30" required>')}${foot('Criar e usar')}</form>`);
