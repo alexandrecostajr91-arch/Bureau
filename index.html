@@ -1846,4 +1846,20 @@ html[data-palette] body .toolcard .sectionhead{margin-bottom:4px!important}html[
   };
 })();
 </script>
+<style id="v41">
+html[data-palette] body .modal .formgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+html[data-palette] body .modal .formgrid>*{min-width:0}
+html[data-palette] body .modal input[type=date],html[data-palette] body .modal input[type=time]{min-width:0!important;width:100%!important;max-width:100%!important;-webkit-appearance:none;appearance:none;text-align:left;padding-left:12px!important;padding-right:8px!important;font-size:15px!important;display:block}
+</style>
+<script>
+(function(){
+  /* V41 · formulário da meta do grupo: atalho para tornar pessoal */
+  const gf=groupGoalForm6;
+  groupGoalForm6=function(id,qid){
+    gf(id,qid);
+    try{const g=state.groups.find(g=>g.id===id),q=g&&(g.goals||[]).find(q=>q.id===qid);
+      if(q&&q.taskId&&state.tasks.some(t=>t.id===q.taskId)){document.getElementById('modalbody').insertAdjacentHTML('afterbegin',`<div class="tiny" style="margin-bottom:14px;line-height:1.4">Quantidade e unidade são definidas pelo grupo. Para mudar tudo do seu jeito: <button type="button" class="linkbutton" style="font-weight:800" onclick="personalGoal40(${q.taskId})">tornar meta pessoal</button>.</div>`)}}catch(e){}
+  };
+})();
+</script>
 </body></html>
