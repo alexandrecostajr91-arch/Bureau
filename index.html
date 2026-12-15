@@ -1294,4 +1294,53 @@ render();
   render();
 })();
 </script>
+<style id="v28">
+.h28{padding:0 0 24px}.h28 .band{margin:-4px -15px 0;padding:22px 15px 34px;color:#fff;background:radial-gradient(110% 100% at 0% 0%,rgba(255,122,47,.92) 0,rgba(194,65,12,.5) 42%,rgba(13,17,10,0) 78%),#101510}
+.h28 .band.off{background:radial-gradient(110% 100% at 0% 0%,rgba(120,130,125,.7) 0,rgba(60,70,65,.4) 45%,rgba(13,17,10,0) 78%),#101510}
+@media(min-width:701px){.h28 .band{margin:0;border-radius:22px;padding:26px 24px 34px}}
+.h28 .kk{font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:rgba(255,255,255,.85)}.h28 h1{font-size:32px;line-height:1.05;letter-spacing:-1.1px;margin:6px 0 16px;color:#fff}
+.h28 .sr{display:flex;align-items:center;gap:14px}.h28 .fl{color:#ffe3a3;filter:drop-shadow(0 0 16px rgba(255,210,120,.9));display:grid}.h28 .fl svg{width:62px;height:62px}.h28 .sn{font-size:56px;font-weight:900;letter-spacing:-2.5px;line-height:1;color:#fff}.h28 .st{font-size:14px;line-height:1.3;color:rgba(255,255,255,.9)}
+.h28 .lv{margin-left:auto;text-align:center;font-size:12px;color:rgba(255,255,255,.85);flex:none}.h28 .rg{position:relative;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto 6px}.h28 .rg:before{content:'';position:absolute;inset:7px;border-radius:50%;background:#1b0f08}.h28 .rg b{position:relative;font-size:22px;font-weight:900;color:#fff}
+.h28 .cta{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;background:var(--id-energy);color:#12160c;font:inherit;font-weight:900;font-size:17px;border:0;border-radius:99px;padding:18px;margin-top:-18px;position:relative;box-shadow:0 10px 36px color-mix(in srgb,var(--id-energy) 40%,transparent)}.h28 .cta svg{width:18px;height:18px}
+.h28 h3{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:32px 0 4px}.h28 h3 em{font-style:normal;color:var(--id-brand)}
+.h28 .it{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;font:inherit;color:var(--text)}.h28 .it:last-child{border-bottom:0}.h28 .it .gl{width:26px;flex:none;display:grid;place-items:center;font-weight:900}.h28 .it .gl svg{width:24px;height:24px}.h28 .it .mid{flex:1;min-width:0}.h28 .it b{display:block;font-size:17px;font-weight:700}.h28 .it .sb{font-size:12.5px;color:var(--muted);margin-top:2px}.h28 .it .xp{font-size:12px;font-weight:900;color:var(--id-brand);letter-spacing:.5px;flex:none}.h28 .it.dn{opacity:.5}.h28 .it .ln{height:3px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:10px}.h28 .it .ln i{display:block;height:100%;border-radius:3px}.h28 .it .ar{color:var(--muted);font-size:20px;flex:none}
+.h28 .wk{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.h28 .wk>div{text-align:center;flex:1}.h28 .wk i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin:0 auto;font-style:normal;font-weight:900;background:var(--panel2);color:var(--muted)}.h28 .wk .on i{background:var(--id-energy);color:#12160c}.h28 .wk .td i{box-shadow:inset 0 0 0 2px var(--id-energy)}.h28 .wk span{display:block;font-size:12px;color:var(--muted);margin-top:6px}
+.h28 .msg{font-size:22px;font-weight:800;letter-spacing:-.6px;line-height:1.22;margin-top:32px}.h28 .msg span{color:var(--id-brand)}.h28 .lk{background:none;border:0;color:var(--id-brand);font:inherit;font-weight:700;font-size:14px;padding:10px 0;min-height:40px}
+.h28 .foot28{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:12px;color:var(--muted)}
+</style>
+<script>
+(function(){
+  const CC={'Estudos':'#8b7cf6','Atividade física':'#f08a3c','Leitura':'#22b8a0','Disciplina':'#c2a400','Saúde':'#e0568a'};
+  const FL='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.5 3.2-1.2 4.6-2.7 6.3C7.8 10 6 11.9 6 15a6 6 0 0 0 12 0c0-2.2-1-3.8-2.2-5.1-.3 1.3-1 2-1.9 2.4.6-3.4-.4-7.6-1.9-10.3z"/></svg>';
+  const fm=ms=>{const m=Math.round(ms/60000),h=Math.floor(m/60);return h?`${h}h${String(m%60).padStart(2,'0')}`:`${m} min`};
+  const DN=['seg','ter','qua','qui','sex','sáb','dom'];
+  function bestStreak(){const v=v10(),s=streak();if(!(v.bestStreak>=s)){v.bestStreak=s;try{save()}catch(e){}}return v.bestStreak||0}
+  function missionAction(t){return done(t)?`detail(${t.id})`:t.proof==='Cronômetro'?`openTimer(${t.id})`:`proof(${t.id})`}
+  function dash28(){
+    const s=igniteDaily8(),tasks=s.tasks,next=tasks.find(t=>!done(t)),r=rank(),st=streak(),best=bestStreak(),name=esc((state.profile.name||'').split(' ')[0]);
+    const hr=new Date().getHours(),hi=hr<12?'Bom dia':hr<18?'Boa tarde':'Boa noite';
+    const xpP=r.next>r.min?Math.round((state.xp-r.min)/(r.next-r.min)*100):100;
+    const date=new Intl.DateTimeFormat('pt-BR',{weekday:'long',day:'numeric',month:'long'}).format(new Date()).replace(', ',' · ');
+    const sub=st===0?'Comece hoje a sua sequência':st>=best?'Este é o seu recorde':`Recorde: ${best} dias`;
+    const done_=tasks.filter(done).length;
+    const missions=tasks.map(t=>{const d=done(t),c=CC[t.cat]||'var(--id-brand)';return `<button class="it ${d?'dn':''}" onclick="${missionAction(t)}"><span class="gl" style="color:${c}">${d?'✓':ic(catIcon[t.cat]||t.icon||'target')}</span><div class="mid"><b>${esc(t.name)}</b><div class="sb">${esc(progressText(t))}</div>${d?'':`<div class="ln"><i style="width:${Math.round(pct(t))}%;background:${c}"></i></div>`}</div>${d?'':'<span class="xp">+10 XP</span>'}</button>`}).join('')||`<div class="sb" style="padding:16px 0;color:var(--muted)">Nenhuma missão para hoje. Crie uma meta em Metas.</div>`;
+    const today=new Date(),mon=shiftDay(today,-((today.getDay()+6)%7)),wk=DN.map((d,i)=>{const dt=shiftDay(mon,i),k=keyDate(dt),on=dayActive(k),td=k===keyDate();return {d,on,td}}),wDone=wk.filter(x=>x.on).length,GOAL=5;
+    const week=`<h3>Semana <em>${wDone} DE ${GOAL} DIAS</em></h3><div class="wk">${wk.map(x=>`<div class="${x.on?'on':''} ${x.td?'td':''}"><i>${x.on?'✓':''}</i><span>${x.td?'hoje':x.d}</span></div>`).join('')}</div>${wDone>=GOAL?'<div class="sb" style="margin-top:12px;color:var(--id-brand);font-weight:800">Meta da semana batida.</div>':''}`;
+    const y=keyDate(shiftDay(new Date(),-1)),ym=daySessions(y).filter(x=>x.cat==='Estudos').reduce((a,x)=>a+x.ms,0);
+    let msg=ym>=60000?`Ontem você estudou ${fm(ym)}.<br><span>Hoje, bata ${fm(Math.max(ym*1.01,ym+60000))}.</span> Só 1% a mais.`:`${esc(s.phrase[0])}<br><span>${esc(s.phrase[1])}</span>`;
+    let exam='';const ed=state.profile.examDate;if(ed){const dd=Math.ceil((+new Date(ed+'T00:00:00')-+sod28())/864e5);if(dd>=0)exam=`<div class="sb" style="margin-top:12px;font-size:15px"><b style="display:inline;font-size:15px;color:var(--text)">${dd===0?'A prova é hoje.':dd===1?'Falta 1 dia para a prova.':`Faltam ${dd} dias para a prova.`}</b></div>`}
+    const more=[['Estudar','clock',"startTool('Estudos')"],['Ler','book',"startTool('Leitura')"],['Despertador','alarm','alarmForm()'],['Ferramentas','more',"go('hub10')"],['Meu Horizonte','target','hzHome()'],['Minha rotina','calendar',"go('routine18')"],['Lembretes','bell',"go('reminders19')"],['Desempenho','chart',"go('desempenho27')"],['Meu impulso','flame','igniteCenter8()'],[ed?'Alterar data da prova':'Definir data da prova','calendar','examForm28()']];
+    return `<div class="h28"><div class="band ${st===0?'off':''}"><div class="kk">${esc(date)}</div><h1>${hi},<br>${name}.</h1><div class="sr"><span class="fl">${FL}</span><div><div class="sn">${st}</div></div><div class="st">${st===1?'dia':'dias'} de sequência<br>${sub}</div><div class="lv"><div class="rg" style="background:conic-gradient(var(--id-energy) 0 ${xpP}%,rgba(255,255,255,.16) 0)"><b>${r.level}</b></div>Nível ${r.level}</div></div></div>
+<button class="cta" onclick="${next?missionAction(next):"go('challenges')"}">${ic('play')} ${next?'Começar: '+esc(next.name):'Ver minhas metas'}</button>
+<h3>Hoje <em>${done_} DE ${tasks.length}</em></h3>${missions}${week}<div class="msg">${msg}</div>${exam}
+<h3>Mais</h3>${more.map(([t,i,c])=>`<button class="it" onclick="${c}"><span class="gl" style="color:var(--id-brand)">${ic(i)}</span><div class="mid"><b style="font-size:16px">${t}</b></div><span class="ar">›</span></button>`).join('')}
+<div class="foot28"><span>INVICTO · ${state.clean?'Registros locais':'Dados iniciais demonstrativos'}</span><button class="lk" onclick="cleanStart()">Começar do zero</button></div></div>`;
+  }
+  const sod28=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+  window.examForm28=function(){modal('Data da prova',`<form onsubmit="examSave28(event)"><p class="tiny">Opcional. O INVICTO mostra quantos dias faltam, na tela Hoje.</p>${field('Data','<input name="d" type="date" value="'+(state.profile.examDate||'')+'">')}${foot('Salvar')}</form>`)};
+  window.examSave28=function(e){e.preventDefault();const v=new FormData(e.target).get('d');if(v)state.profile.examDate=v;else delete state.profile.examDate;save();closeModal();render()};
+  dashboard=dash28;
+  render();
+})();
+</script>
 </body></html>
