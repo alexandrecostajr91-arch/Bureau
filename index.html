@@ -1307,6 +1307,8 @@ render();
 .h28 .wk{display:flex;justify-content:space-between;gap:8px;margin-top:12px}.h28 .wk>div{text-align:center;flex:1}.h28 .wk i{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;margin:0 auto;font-style:normal;font-weight:900;background:var(--panel2);color:var(--muted)}.h28 .wk .on i{background:var(--id-energy);color:#12160c}.h28 .wk .td i{box-shadow:inset 0 0 0 2px var(--id-energy)}.h28 .wk span{display:block;font-size:12px;color:var(--muted);margin-top:6px}
 .h28 .msg{font-size:22px;font-weight:800;letter-spacing:-.6px;line-height:1.22;margin-top:32px}.h28 .msg span{color:var(--id-brand)}.h28 .lk{background:none;border:0;color:var(--id-brand);font:inherit;font-weight:700;font-size:14px;padding:10px 0;min-height:40px}
 .h28 .foot28{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:12px;color:var(--muted)}
+.h28 .a28{display:flex;justify-content:space-between;margin-top:14px}.h28 .a28 button{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:8px;font:inherit;font-size:12.5px;font-weight:700;color:var(--text);flex:1}.h28 .a28 button span{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--panel2);color:var(--id-brand)}.h28 .a28 svg{width:24px;height:24px}
+.m28 button{display:flex;align-items:center;gap:14px;width:100%;background:none;border:0;border-bottom:1px solid var(--line);padding:13px 0;font:inherit;color:var(--text);text-align:left}.m28 button:last-child{border:0}.m28 span{color:var(--id-brand);display:grid}.m28 svg{width:22px;height:22px}.m28 b{flex:1;font-size:15px}.m28 em{font-style:normal;color:var(--muted);font-size:20px}
 </style>
 <script>
 (function(){
@@ -1330,13 +1332,15 @@ render();
     let msg=ym>=60000?`Ontem você estudou ${fm(ym)}.<br><span>Hoje, bata ${fm(Math.max(ym*1.01,ym+60000))}.</span> Só 1% a mais.`:`${esc(s.phrase[0])}<br><span>${esc(s.phrase[1])}</span>`;
     let exam='';const ed=state.profile.examDate;if(ed){const dd=Math.ceil((+new Date(ed+'T00:00:00')-+sod28())/864e5);if(dd>=0)exam=`<div class="sb" style="margin-top:12px;font-size:15px"><b style="display:inline;font-size:15px;color:var(--text)">${dd===0?'A prova é hoje.':dd===1?'Falta 1 dia para a prova.':`Faltam ${dd} dias para a prova.`}</b></div>`}
     const more=[['Estudar','clock',"startTool('Estudos')"],['Ler','book',"startTool('Leitura')"],['Despertador','alarm','alarmForm()'],['Ferramentas','more',"go('hub10')"],['Meu Horizonte','target','hzHome()'],['Minha rotina','calendar',"go('routine18')"],['Lembretes','bell',"go('reminders19')"],['Desempenho','chart',"go('desempenho27')"],['Meu impulso','flame','igniteCenter8()'],[ed?'Alterar data da prova':'Definir data da prova','calendar','examForm28()']];
+    window.__more28=more;
     return `<div class="h28"><div class="band ${st===0?'off':''}"><div class="kk">${esc(date)}</div><h1>${hi},<br>${name}.</h1><div class="sr"><span class="fl">${FL}</span><div><div class="sn">${st}</div></div><div class="st">${st===1?'dia':'dias'} de sequência<br>${sub}</div><div class="lv"><div class="rg" style="background:conic-gradient(var(--id-energy) 0 ${xpP}%,rgba(255,255,255,.16) 0)"><b>${r.level}</b></div>Nível ${r.level}</div></div></div>
 <button class="cta" onclick="${next?missionAction(next):"go('challenges')"}">${ic('play')} ${next?'Começar: '+esc(next.name):'Ver minhas metas'}</button>
 <h3>Hoje <em>${done_} DE ${tasks.length}</em></h3>${missions}${week}<div class="msg">${msg}</div>${exam}
-<h3>Mais</h3>${more.map(([t,i,c])=>`<button class="it" onclick="${c}"><span class="gl" style="color:var(--id-brand)">${ic(i)}</span><div class="mid"><b style="font-size:16px">${t}</b></div><span class="ar">›</span></button>`).join('')}
+<h3>Atalhos</h3><div class="a28">${[['Estudar','clock',"startTool('Estudos')"],['Ler','book',"startTool('Leitura')"],['Alarme','alarm','alarmForm()'],['Ferramentas','more',"go('hub10')"]].map(([t,i,c])=>`<button onclick="${c}"><span>${ic(i)}</span>${t}</button>`).join('')}</div><button class="lk" style="margin-top:4px" onclick="more28()">Ver tudo ›</button>
 <div class="foot28"><span>INVICTO · ${state.clean?'Registros locais':'Dados iniciais demonstrativos'}</span><button class="lk" onclick="cleanStart()">Começar do zero</button></div></div>`;
   }
   const sod28=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+  window.more28=function(){const m=window.__more28||[];modal('Todos os atalhos',`<div class="m28">${m.map(([t,i,c])=>`<button onclick="closeModal();${c}"><span>${ic(i)}</span><b>${t}</b><em>›</em></button>`).join('')}</div>`)};
   window.examForm28=function(){modal('Data da prova',`<form onsubmit="examSave28(event)"><p class="tiny">Opcional. O INVICTO mostra quantos dias faltam, na tela Hoje.</p>${field('Data','<input name="d" type="date" value="'+(state.profile.examDate||'')+'">')}${foot('Salvar')}</form>`)};
   window.examSave28=function(e){e.preventDefault();const v=new FormData(e.target).get('d');if(v)state.profile.examDate=v;else delete state.profile.examDate;save();closeModal();render()};
   dashboard=dash28;
