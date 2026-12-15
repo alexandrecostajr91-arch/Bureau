@@ -1445,4 +1445,20 @@ html[data-palette] body .ex20rail strong,html[data-palette] body .v13summary str
 html[data-palette] body .v10focus h2{margin:6px 0 18px!important}html[data-palette] body .v10focus small{display:block;margin-bottom:2px}html[data-palette] body .v10focus .v10dial{margin:18px auto 22px!important}
 .e30 .big+.sb{margin-bottom:4px}
 </style>
+<script>
+(function(){
+  /* V33 · Grupos sem repetição: filtros só das categorias que já têm grupo; "nova jornada" só das categorias que ainda não têm */
+  const gl=groupList6;
+  groupList6=function(){
+    const have=[...new Set(state.groups.map(g=>mode7(g.category).name))];
+    if(groupFilter7!=='Todos'&&!have.includes(groupFilter7))groupFilter7='Todos';
+    let h=gl();
+    const chips=have.length>1?`<div class="m7filters">${['Todos',...have].map(n=>`<button class="${groupFilter7===n?'sel':''}" onclick="changeGroupFilter7('${n}')">${esc(n)}</button>`).join('')}</div>`:'';
+    h=h.replace(/<div class="m7filters">[\s\S]*?<\/div>/,chips);
+    h=h.replace(/<button onclick="groupForm7\(null,(\d+)\)">[\s\S]*?<\/button>/g,(m,i)=>have.includes(modes7[+i].name)?'':m);
+    return h;
+  };
+  render();
+})();
+</script>
 </body></html>
