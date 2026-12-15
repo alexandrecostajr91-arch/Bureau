@@ -947,7 +947,7 @@ render();
 })();
 </script>
 <style id="v25">
-/* V25 — Foco direto, horas líquidas e ciclo de estudos */
+/* V25/V26 — Foco direto, horas líquidas e ciclo de estudos */
 .h25grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:6px 0 12px}
 .h25grid>div{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 12px;min-width:0}
 .h25grid small{display:block;color:var(--muted);font-size:12.5px}
@@ -963,6 +963,10 @@ render();
 .h25sub{text-align:center}
 .h25modalbtns{display:flex;flex-direction:column;gap:10px;margin-top:18px}
 .h25modalbtns button{width:100%;justify-content:center}
+.h25pick{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;margin:0 0 12px;padding:12px 14px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);font:inherit;text-align:left}
+.h25pick span{min-width:0;overflow-wrap:anywhere}.h25pick small{display:block;color:var(--muted);font-size:12px}.h25pick b{font-weight:700}
+.h25pick em{font-style:normal;font-weight:800;color:var(--text);white-space:nowrap}
+.h25bk{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
 @media(max-width:420px){.h25grid b{font-size:18px}}
 </style>
 <script>
@@ -973,19 +977,20 @@ render();
   const curIdx=()=>{const n=plans().length,c=cyc();if(!n)return 0;if(!(c.idx>=0&&c.idx<n))c.idx=0;return c.idx};
   const curPlan=()=>plans()[curIdx()]||null;
   const isTimerTask=t=>t&&eligible(t)&&t.proof==='Cronômetro'&&t.unit==='min';
-  const studyTask=()=>{initGoals();return state.tasks.find(t=>isTimerTask(t)&&t.cat==='Estudos')||state.tasks.find(t=>isTimerTask(t)&&t.cat!=='Leitura')||null};
+  const selTask=()=>{const t=state.tasks.find(x=>x.id===v10().focus26?.taskId);return isTimerTask(t)?t:null};
+  const studyTask=()=>{initGoals();return selTask()||state.tasks.find(t=>isTimerTask(t)&&t.cat==='Estudos')||state.tasks.find(t=>isTimerTask(t)&&t.cat!=='Leitura')||null};
   const active=()=>!!(timer.start||timer.elapsed);
   const hm=ms=>{const m=Math.floor(Math.max(0,ms)/60000),h=Math.floor(m/60);return h?`${h}h ${String(m%60).padStart(2,'0')}min`:`${m}min`};
   const dkey=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
-  const sess=()=>(state.sessions||[]).filter(s=>s.cat==='Estudos'&&s.ms>0);
+  const sess=cat=>(state.sessions||[]).filter(s=>s.cat===(cat||'Estudos')&&s.ms>0);
   const subjOf=s=>String(s.subject||'').split(' · ')[0].trim();
 
-  function liveMs(){const t=state.tasks.find(x=>x.id===timer.id);return(t&&t.cat==='Estudos'&&active())?timeMs():0}
-  function totals(){
-    const k=dkey(new Date()),mk=k.slice(0,7),yk=k.slice(0,4),live=liveMs();
+  function liveMs(cat){const t=state.tasks.find(x=>x.id===timer.id);return(t&&t.cat===(cat||'Estudos')&&active())?timeMs():0}
+  function totals(cat){cat=cat||'Estudos';
+    const k=dkey(new Date()),mk=k.slice(0,7),yk=k.slice(0,4),live=liveMs(cat);
     let d=live,m=live,y=live,all=live,n=0,longest=live;
-    for(const s of sess()){const e=dkey(s.end||s.start);all+=s.ms;n++;if(s.ms>longest)longest=s.ms;if(e===k)d+=s.ms;if(e.slice(0,7)===mk)m+=s.ms;if(e.slice(0,4)===yk)y+=s.ms}
-    const subjects=new Set(sess().map(subjOf).filter(Boolean));
+    for(const s of sess(cat)){const e=dkey(s.end||s.start);all+=s.ms;n++;if(s.ms>longest)longest=s.ms;if(e===k)d+=s.ms;if(e.slice(0,7)===mk)m+=s.ms;if(e.slice(0,4)===yk)y+=s.ms}
+    const subjects=new Set(sess(cat).map(subjOf).filter(Boolean));
     return{d,m,y,all,n:n+(live?1:0),longest,studied:subjects.size,avg:(n+(live?1:0))?all/(n+(live?1:0)):0}
   }
   function byDisc(){
@@ -993,11 +998,18 @@ render();
     for(const s of sess()){const sub=subjOf(s);if(!sub)continue;let r=map.get(sub);if(!r){r={name:sub,ms:0,n:0};map.set(sub,r)}r.ms+=s.ms;r.n++}
     return map
   }
-  function upTotals(){const t=totals(),set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};set('h25d',hm(t.d));set('h25m',hm(t.m));set('h25y',hm(t.y));set('h25t',hm(t.all))}
-  function totalsHTML(){
-    const t=totals(),n=plans().length;
+  function focusCat(){const a=active()?state.tasks.find(x=>x.id===timer.id):studyTask();return a?a.cat:'Estudos'}
+  function upTotals(){const t=totals(focusCat()),set=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};set('h25d',hm(t.d));set('h25m',hm(t.m));set('h25y',hm(t.y));set('h25t',hm(t.all))}
+  function totalsHTML(cat){
+    const t=totals(cat),study=cat==='Estudos',n=plans().length;
+    const extra=study?`<span>Matérias estudadas: <b>${t.studied}${n?' de '+n:''}</b></span><span>Voltas do ciclo: <b>${cyc().laps}</b></span>`:'';
     return `<div class="h25grid"><div><small>Hoje</small><b id="h25d">${hm(t.d)}</b></div><div><small>Este mês</small><b id="h25m">${hm(t.m)}</b></div><div><small>Este ano</small><b id="h25y">${hm(t.y)}</b></div></div>`+
-      `<div class="h25stats"><span>Total acumulado: <b id="h25t">${hm(t.all)}</b></span><span>Sessões: <b>${t.n}</b></span><span>Matérias estudadas: <b>${t.studied}${n?' de '+n:''}</b></span><span>Voltas do ciclo: <b>${cyc().laps}</b></span><span>Média por sessão: <b>${hm(t.avg)}</b></span><span>Maior sessão: <b>${hm(t.longest)}</b></span></div>`
+      `<div class="h25stats"><span>Total acumulado: <b id="h25t">${hm(t.all)}</b></span><span>Sessões: <b>${t.n}</b></span>${extra}<span>Média por sessão: <b>${hm(t.avg)}</b></span><span>Maior sessão: <b>${hm(t.longest)}</b></span></div>`
+  }
+  function byCatHTML(){
+    const cats=[...new Set([...(state.sessions||[]).filter(x=>x.ms>0).map(x=>x.cat),...(active()?[focusCat()]:[])])].filter(Boolean);
+    if(!cats.length)return empty10('Ainda não há sessões. Quando você encerrar a primeira, as horas aparecem aqui.');
+    return cats.map(c=>{const t=totals(c);return row10(catIcon[c]||'clock',c,`Hoje ${hm(t.d)} · Mês ${hm(t.m)} · Ano ${hm(t.y)} · Total ${hm(t.all)}`)}).join('')
   }
 
   // ---- ações do cronômetro (tudo na mesma tela) ----
@@ -1005,7 +1017,7 @@ render();
     let t=state.tasks.find(x=>x.id===id);
     if(!isTimerTask(t))t=studyTask();
     if(!t){openCreate(0);return false}
-    if(!active()){timer.id=t.id;if(!timer.subject){const p=t.cat==='Estudos'?curPlan():null;if(p)timer.subject=p.name}}
+    if(!active()){timer.id=t.id;v10().focus26={taskId:t.id};if(!timer.subject){const p=t.cat==='Estudos'?curPlan():null;if(p)timer.subject=p.name}}
     if(!timer.start){timer.start=Date.now();timer.startedAt??=timer.start}
     persist();return true
   }
@@ -1044,27 +1056,34 @@ render();
   // ---- página Foco ----
   function mission25(){
     const t=studyTask(),list=plans(),n=list.length,p=curPlan(),run=!!timer.start,paused=!run&&timer.elapsed>0,act=run||paused;
-    const actTask=state.tasks.find(x=>x.id===timer.id),reading=act&&actTask&&actTask.cat==='Leitura';
-    const label=act?esc(actTask?.name||'SESSÃO DE FOCO'):(n&&p?`MATÉRIA ${curIdx()+1} DE ${n} · VOLTA ${cyc().laps+1}`:esc(t?.name||'SESSÃO DE FOCO'));
-    const title=act?esc(timer.subject||actTask?.cat||'Estudos'):esc(p?p.name:(t?.cat||'Pronto para começar?'));
-    let note;
+    const actTask=act?state.tasks.find(x=>x.id===timer.id):null;
+    const cur=act?actTask:t,isStudy=!cur||cur.cat==='Estudos',reading=!!cur&&cur.cat==='Leitura',cat=cur?cur.cat:'Estudos';
+    let label,title,note;
+    if(isStudy){
+      label=act?esc(actTask?.name||'SESSÃO DE FOCO'):(n&&p?`MATÉRIA ${curIdx()+1} DE ${n} · VOLTA ${cyc().laps+1}`:esc(t?.name||'SESSÃO DE FOCO'));
+      title=act?esc(timer.subject||actTask?.cat||'Estudos'):esc(p?p.name:(t?.cat||'Pronto para começar?'));
+    }else{label='ATIVIDADE · '+esc(cat.toUpperCase());title=esc(cur.name)}
     if(act)note=run?'Sessão em andamento. O tempo parado não conta.':'Sessão pausada. O tempo parado não conta.';
+    else if(!isStudy)note='Meta de hoje: '+esc(progressText(cur));
     else if(n>1)note='Depois: '+esc(list[(curIdx()+1)%n].name);
     else if(!n)note='Cadastre suas matérias abaixo para montar o ciclo.';
     else note=esc(state.profile.goal||'Seu esforço constrói o seu futuro.');
     let acts;
-    if(reading)acts=action10('Abrir sessão de leitura',`openTimer(${timer.id})`,'book',true);
-    else if(!t&&!act)acts=action10('Criar meta de estudo','openCreate(0)','plus',true);
+    if(reading)acts=action10('Abrir sessão de leitura',`openTimer(${cur.id})`,'book',true);
+    else if(!cur)acts=action10('Criar atividade','f26New()','plus',true);
     else if(run)acts=action10('Pausar','f25Pause()','clock',true)+action10('Encerrar','f25Finish()','check');
     else if(paused)acts=action10('Continuar','f25Start()','clock',true)+action10('Encerrar','f25Finish()','check')+action10('Descartar','f25Discard()','x');
     else acts=action10('Iniciar sessão','f25Start()','clock',true)+action10('Pomodoro','pomForm10()','clock');
     const stats=byDisc();
     const rows=n?list.map((q,i)=>{const r=stats.get(q.name)||{ms:0,n:0};return row10('book',q.name,`${hm(r.ms)} · ${r.n} ${r.n===1?'sessão':'sessões'}`,i===curIdx()?'<span class="h25tag">DA VEZ</span>':'')}).join(''):empty10('Cadastre as matérias na ordem em que quer estudar. Ao encerrar cada sessão, o ciclo avança e, depois da última, volta para a primeira.');
     const next=state.tasks.filter(x=>eligible(x)&&!done(x));
+    const pick=`<button class="h25pick" onclick="f26Pick()"><span><small>Atividade em foco</small><b>${esc(cur?cur.name:'Nenhuma atividade com cronômetro')}</b>${cur?' · '+esc(cur.cat):''}</span><em>Trocar</em></button>`;
     return head10('FOCUS · MODO MISSÃO','Uma coisa de cada vez.','Proteja sua atenção. O próximo passo é o que importa.')
+      +pick
       +`<div class="v10hero v10focus"><small>${label}</small><h2>${title}</h2><div class="v10dial"><div><b id="missionClock10">${fmt(timeMs())}</b><small>TEMPO LÍQUIDO</small></div></div><p>${note}</p><div class="actions">${acts}</div></div>`
-      +section10('Horas líquidas de estudo',totalsHTML())
-      +section10('Meu ciclo de estudos',rows,`<span style="display:flex;gap:8px;flex-wrap:wrap">${n?action10('Editar','f25Edit()','settings'):''}${action10('Adicionar','f25AddForm()','plus',!n)}</span>`)
+      +section10('Horas líquidas · '+esc(cat),totalsHTML(cat))
+      +(isStudy?section10('Meu ciclo de estudos',rows,`<span style="display:flex;gap:8px;flex-wrap:wrap">${n?action10('Editar','f25Edit()','settings'):''}${action10('Adicionar','f25AddForm()','plus',!n)}</span>`):'')
+      +section10('Horas por atividade',byCatHTML())
       +section10('Próximos compromissos',next.map(x=>row10(x.icon,x.name,progressText(x),action10('Iniciar',`proof(${x.id})`,'arrow'))).join('')||empty10('Nenhum compromisso pendente hoje.'));
   }
   extraPages10.mission10=mission25;
@@ -1086,6 +1105,56 @@ render();
     if(ex20tab==='overview'){const t=totals();
       h+=ex20section('Horas de estudo',`<div class="h25grid"><div><small>Total líquido</small><b>${hm(t.all)}</b></div><div><small>Este mês</small><b>${hm(t.m)}</b></div><div><small>Este ano</small><b>${hm(t.y)}</b></div></div><div class="h25stats"><span>Matérias estudadas: <b>${t.studied}</b></span><span>Voltas do ciclo: <b>${cyc().laps}</b></span><span>Sessões: <b>${t.n}</b></span><span>Média por sessão: <b>${hm(t.avg)}</b></span></div>`,ex20link('Ver no Foco',"go('mission10')"))}
     return h
+  };
+
+  // ---- escolher a atividade do cronômetro (qualquer categoria) ----
+  window.f26Pick=function(){
+    if(active())return toast('Encerre ou descarte a sessão atual para trocar de atividade.');
+    initGoals();
+    const cur=studyTask(),list=state.tasks.filter(isTimerTask);
+    const rows=list.map(x=>row10(catIcon[x.cat]||x.icon||'clock',x.name,x.cat+' · '+progressText(x),cur&&cur.id===x.id?'<span class="h25tag">EM FOCO</span>':action10('Usar','f26Use('+x.id+')','arrow'))).join('')||empty10('Nenhuma meta com cronômetro ativa hoje. Crie uma abaixo.');
+    modal('Qual atividade você vai cronometrar?',`${rows}<div class="h25modalbtns">${action10('Nova atividade','f26New()','plus',true)}</div>`);
+  };
+  window.f26Use=function(id){if(active())return;v10().focus26={taskId:id};save();closeModal();render()};
+  window.f26New=function(){
+    const cats=['Atividade física',...Object.keys(catIcon).filter(k=>k!=='Atividade física')];
+    modal('Nova atividade com cronômetro',`<form onsubmit="f26Create(event)">${field('Nome','<input name="name" maxlength="60" required placeholder="Ex.: Treino, Corrida, Meditação">')}${field('Categoria',`<select name="cat">${opt(cats)}</select>`)}${field('Meta por dia (minutos)','<input name="target" type="number" min="1" step="1" value="30" required>')}${foot('Criar e usar')}</form>`);
+  };
+  window.f26Create=function(e){
+    e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),name=String(f.name||'').trim().slice(0,60),target=Number(f.target);
+    if(!name||!(target>0))return toast('Preencha o nome e os minutos por dia.');
+    const cat=catIcon[f.cat]?f.cat:'Personalizado',id=Date.now();
+    state.tasks.push({id,name,cat,target,unit:'min',schedule:'Diária',duration:365,proof:'Cronômetro',deadline:'',why:'',progress:0,icon:catIcon[cat]});
+    initGoals();v10().focus26={taskId:id};save();closeModal();render();toast('Atividade criada e selecionada.');
+  };
+
+  // ---- dados salvos: armazenamento protegido + backup ----
+  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch{}
+  const stamp=ms=>ms?new Date(ms).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'}):'nunca';
+  window.f26Export=async function(){
+    const data={app:'invicto',v:1,when:new Date().toISOString(),keys:{}};
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('invicto'))data.keys[k]=localStorage.getItem(k)}
+    const name='invicto-backup-'+dkey(new Date())+'.json',file=new File([JSON.stringify(data)],name,{type:'application/json'});
+    const ok=()=>{v10().lastBackup=Date.now();save();render();toast('Backup pronto. Guarde o arquivo em local seguro.')};
+    try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Backup INVICTO'});return ok()}}catch(e){if(e&&e.name==='AbortError')return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);ok();
+  };
+  window.f26ImportPick=function(){const i=document.createElement('input');i.type='file';i.accept='application/json,.json';i.onchange=()=>{const f=i.files&&i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>f26Import(String(r.result||''));r.readAsText(f)};i.click()};
+  function f26Import(txt){
+    let d,st;try{d=JSON.parse(txt)}catch{return toast('Arquivo inválido.')}
+    if(!d||d.app!=='invicto'||!d.keys||typeof d.keys['invicto-proto-v10']!=='string')return toast('Esse arquivo não é um backup do Invicto.');
+    try{st=JSON.parse(d.keys['invicto-proto-v10'])}catch{return toast('Backup corrompido.')}
+    if(!st||!Array.isArray(st.tasks))return toast('Backup incompleto.');
+    if(!confirm('Substituir TODOS os dados deste aparelho pelos do backup ('+st.tasks.length+' metas, '+((st.sessions||[]).length)+' sessões)? Uma cópia dos dados atuais fica guardada.'))return;
+    try{localStorage.setItem('before-import-invicto',localStorage.getItem('invicto-proto-v10')||'')}catch{}
+    const orig=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){if(k==='invicto-proto-v10')return;return orig.call(this,k,v)};
+    for(const[k,v]of Object.entries(d.keys)){if(k.startsWith('invicto')&&typeof v==='string')orig.call(localStorage,k,v)}
+    location.reload();
+  }
+  window.f26Import=f26Import;
+  const settings26=settings;
+  settings=function(){
+    return settings26()+section18('Backup dos dados',`<p class="tiny">Seus dados ficam salvos neste aparelho e continuam depois de atualizar o app. Faça um backup de vez em quando: ele protege você se o celular for trocado ou o navegador limpar os dados. Ainda não há sincronização entre aparelhos.</p><p class="tiny">Último backup: <b>${stamp(v10().lastBackup)}</b></p><div class="h25bk">${action10('Exportar backup','f26Export()','arrow',true)}${action10('Importar backup','f26ImportPick()','plus')}</div>`);
   };
   render();
 })();
