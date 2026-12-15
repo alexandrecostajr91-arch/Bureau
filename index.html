@@ -1839,8 +1839,7 @@ html[data-palette] body .toolcard .sectionhead{margin-bottom:4px!important}html[
   configureGoal=function(id){
     const t=state.tasks.find(x=>x.id===id);
     if(t&&timer.id===id&&timer.start)return toast('O cronômetro desta meta está rodando. Pause a sessão e tente de novo; ela fica guardada.');
-    if(t&&t.groupGoalId){const g=state.groups.find(g=>g.id===t.groupOwnerId);
-      modal('Meta de grupo',`<p>Esta meta pertence ao grupo <b>${esc(g?g.name:'')}</b>, e o grupo define o período, a quantidade e os dias.</p><p class="tiny" style="margin-top:10px">Se quiser ajustar do seu jeito, você pode torná-la uma meta só sua. Seu histórico e a sessão pausada continuam guardados.</p><div style="display:flex;flex-direction:column;gap:10px;margin-top:16px"><button class="primary" onclick="personalGoal40(${id})">Tornar meta pessoal e editar</button><button class="secondary" onclick="groupGoalEdit40(${id})">Ver regras do grupo</button></div>`);return}
+    if(t&&t.groupGoalId){personalGoal40(id);return}
     if(t&&timer.id===id&&timer.elapsed>0){openPersonal(id);return}
     return cg(id);
   };
