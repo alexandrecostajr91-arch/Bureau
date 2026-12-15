@@ -1168,6 +1168,7 @@ render();
 })();
 </script>
 <style id="v27">
+.d27 h1{min-height:2.16em}.d27 .nums b{white-space:nowrap;font-size:22px!important}.d27 .li .gl{font-size:20px}.d27 .nums>div{min-width:0}
 .d27{padding:2px 0 24px}.d27 .back{background:none;border:0;color:var(--muted);font:inherit;font-weight:700;font-size:14px;padding:6px 0;margin:0 0 6px;min-height:36px;display:inline-flex;align-items:center;gap:6px}
 .d27 .k{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--muted);text-transform:uppercase}.d27 h1{font-size:34px;line-height:1.08;letter-spacing:-1.2px;margin:8px 0 14px}
 .d27 .tabs{display:flex;gap:6px;margin:0 0 26px;border-bottom:1px solid var(--line)}.d27 .tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:16px;padding:10px 14px;min-height:44px;margin-bottom:-1px}.d27 .tabs button.on{color:var(--text);border-bottom-color:var(--id-energy)}
@@ -1179,6 +1180,13 @@ render();
 .d27 .ins{margin-top:28px;font-size:19px;font-weight:800;letter-spacing:-.4px;line-height:1.3}.d27 .ins span{color:var(--id-brand)}
 .d27 .empty{padding:30px 0}.d27 .empty b{display:block;font-size:20px;margin-bottom:8px}.d27 .empty .line{height:6px;border-radius:6px;background:var(--line);margin:16px 0 8px;overflow:hidden}.d27 .empty .line i{display:block;height:100%;background:var(--id-energy);border-radius:6px}
 .d27link{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 6px;font:inherit;color:var(--text)}.d27link b{display:block;font-size:15px}.d27link small{color:var(--muted);font-size:12px}.d27link>span:first-child{color:var(--id-brand);display:grid}.d27link>span:first-child svg{width:22px;height:22px}.d27link>span:last-child{margin-left:auto;color:var(--muted);font-size:20px}.d27link .t{flex:1}
+.d27 .views{display:flex;gap:4px;margin:0 0 6px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}.d27 .views button{background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);font:inherit;font-weight:700;font-size:15px;padding:10px 12px;min-height:44px;margin-bottom:-1px;white-space:nowrap}.d27 .views button.on{color:var(--text);border-bottom-color:var(--id-energy)}
+.d27 .pills{display:flex;gap:4px;margin:6px 0 24px;overflow-x:auto;scrollbar-width:none}.d27 .pills button{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:14px;padding:8px 12px;min-height:40px;border-radius:99px;white-space:nowrap}.d27 .pills button.on{background:var(--panel2);color:var(--text);font-weight:800}
+.d27 .map{display:grid;grid-template-columns:34px repeat(12,1fr);align-items:center}.d27 .map .hh{font-size:10px;font-weight:800;color:var(--muted);text-align:center}.d27 .map .dl{font-size:12px;font-weight:800;color:var(--muted)}.d27 .map .c{display:grid;place-items:center;height:36px}.d27 .map .c span{border-radius:50%;background:var(--id-energy)}.d27 .leg{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:12px;color:var(--muted)}.d27 .leg span{width:12px;height:12px;border-radius:50%;background:var(--id-energy)}
+.d27 .wk{display:flex;align-items:flex-end;gap:6px;height:150px}.d27 .wk>div{flex:1;text-align:center}.d27 .wk em{display:block;font-style:normal;font-size:10px;font-weight:900;color:var(--id-brand);height:14px;margin-bottom:4px;white-space:nowrap}.d27 .wk i{display:block;border-radius:5px 5px 2px 2px;background:var(--line)}.d27 .wk .best i{background:var(--id-energy);box-shadow:0 0 18px color-mix(in srgb,var(--id-energy) 55%,transparent)}.d27 .wk .now i{background:color-mix(in srgb,var(--id-energy) 55%,var(--line))}
+.d27 .rk{font-size:20px;font-weight:900;color:var(--id-brand);width:26px;text-align:center;flex:none}.d27 .li .v{font-weight:900;font-size:16px;flex:none}
+.d27 .nums{display:grid;grid-template-columns:repeat(3,1fr);margin-top:24px}.d27 .nums>div+div{border-left:1px solid var(--line);padding-left:14px}.d27 .nums b{display:block;font-size:26px;letter-spacing:-1px}.d27 .nums span{font-size:12px;color:var(--muted)}
+.d27 .pg{height:6px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 8px}.d27 .pg i{display:block;height:100%;background:var(--id-energy);border-radius:6px}
 </style>
 <script>
 (function(){
@@ -1233,8 +1241,53 @@ render();
 <h3>Por atividade <em>${c.longHist?'VS PERÍODO ANTERIOR':''}</em></h3>${rows}${ins?`<div class="ins">${ins}</div>`:''}`;
   }
   window.d27Per=p=>{per=p;render()};
+  let view='over',mcat='Todas';
+  const PLU=['domingos','segundas','terças','quartas','quintas','sextas','sábados'];
+  const gate=()=>{const d=new Set(valid().map(s=>keyDate(new Date(s.end)))).size;return d<MIN_DAYS?`<div class="empty"><b>Estamos aprendendo o seu ritmo.</b><p class="sub">Registre sessões no cronômetro em pelo menos ${MIN_DAYS} dias diferentes. A partir daí o INVICTO mostra quando você rende mais, sem números inventados.</p><div class="line"><i style="width:${Math.round(d/MIN_DAYS*100)}%"></i></div><p class="sub"><b>${d} de ${MIN_DAYS}</b> dias com registro · faltam ${MIN_DAYS-d}</p></div>`:''};
+  const spread=(s,add)=>{let a=+new Date(s.start),b=+new Date(s.end);if(b<=a){add(new Date(b).getHours(),s.ms);return}const sp=b-a;let t=a;while(t<b){const d=new Date(t),nx=Math.min(b,+new Date(d.getFullYear(),d.getMonth(),d.getDate(),d.getHours()+1));add(d.getHours(),s.ms*(nx-t)/sp);t=nx}};
+  function mapBody(){
+    const g=gate();if(g)return g;
+    const all=valid(),today=sod(new Date()),t0=+shiftDay(today,-29),tE=+shiftDay(today,1);
+    const cats=[...new Set(all.map(s=>s.cat||'Outros'))];if(mcat!=='Todas'&&!cats.includes(mcat))mcat='Todas';
+    const first=sod(new Date(Math.min(...all.map(s=>+new Date(s.end))))),span=Math.max(1,Math.min(30,Math.round((today-first)/864e5)+1));
+    const cur=all.filter(s=>{const t=+new Date(s.end);return t>=t0&&t<tE&&(mcat==='Todas'||(s.cat||'Outros')===mcat)});
+    if(!cur.length)return `<div class="empty"><b>Sem sessões nos últimos 30 dias.</b><p class="sub">Escolha outra atividade ou inicie uma sessão no Foco.</p></div>`;
+    const cnt=Array(7).fill(0);for(let i=0;i<span;i++)cnt[shiftDay(today,-i).getDay()]++;
+    const G=Array.from({length:7},()=>Array(12).fill(0));
+    cur.forEach(s=>spread(s,(h,ms)=>{G[new Date(s.end).getDay()][Math.floor(h/2)]+=ms}));
+    const A=G.map((r,d)=>r.map(v=>v/Math.max(1,cnt[d]))),mx=Math.max(...A.flat(),1),order=[1,2,3,4,5,6,0];
+    const grid=`<div class="map"><div></div>${Array.from({length:12},(_,i)=>`<div class="hh">${i*2}</div>`).join('')}${order.map(d=>`<div class="dl">${DS[d]}</div>`+A[d].map(v=>{const a=v/mx;return `<div class="c"><span style="width:${6+Math.round(a*22)}px;height:${6+Math.round(a*22)}px;opacity:${(.1+.9*a).toFixed(2)}"></span></div>`}).join('')).join('')}</div><div class="leg">menos <span style="opacity:.15"></span><span style="opacity:.4"></span><span style="opacity:.7"></span><span></span> mais · horas do dia</div>`;
+    let bd=0,bb=0,bv=-1;A.forEach((r,d)=>r.forEach((v,b)=>{if(v>bv){bv=v;bd=d;bb=b}}));
+    const dt=A.map(r=>r.reduce((a,b)=>a+b,0)),act=[0,1,2,3,4,5,6].filter(d=>cnt[d]>0),mean=act.reduce((a,d)=>a+dt[d],0)/Math.max(1,act.length);
+    let wd=act[0];act.forEach(d=>{if(dt[d]<dt[wd])wd=d});const wp=mean>0?Math.round((1-dt[wd]/mean)*100):0;
+    const PER=[['Madrugada',0,5],['Manhã',5,12],['Tarde',12,18],['Noite',18,24]],pd=PER.map(([n,a,b])=>({n,k:new Set(cur.filter(s=>{const h=new Date(s.start).getHours();return h>=a&&h<b}).map(s=>keyDate(new Date(s.end)))).size})).sort((x,y)=>y.k-x.k)[0];
+    const late=cur.filter(s=>new Date(s.start).getHours()>=21),early=cur.filter(s=>new Date(s.start).getHours()<21);let nightRow='';
+    if(late.length>=3&&early.length>=3){const la=late.reduce((a,s)=>a+s.ms,0)/late.length,ea=early.reduce((a,s)=>a+s.ms,0)/early.length;if(la<=ea*.85)nightRow=`<div class="li"><span class="gl" style="color:#22b8a0">☾</span><div class="mid"><b>Noite rende pouco</b><div class="sub">Sessões após as 21h são ${Math.round((1-la/ea)*100)}% menores</div></div></div>`}
+    const row=(col,ico,t,sub,v,vc)=>`<div class="li"><span class="gl" style="color:${col}">${ico}</span><div class="mid"><b>${t}</b><div class="sub">${sub}</div></div>${v?`<span class="v" ${vc?`style="color:${vc}"`:''}>${v}</span>`:''}</div>`;
+    return `${grid}<h3>O que o mapa diz <em>ÚLTIMOS 30 DIAS</em></h3>${row('var(--id-brand)','★','Melhor momento',`${DF[bd].split('-')[0]}, ${p2(bb*2)}h às ${p2(bb*2+2)}h`,fmt(bv))}${row('#e8782a','▼','Momento mais fraco',`${DF[wd].split('-')[0]}${dt[wd]===0?', nenhum registro':', em média'}`,dt[wd]===0?'':wp>0?'−'+wp+'%':'','#e8782a')}${row('#8b7cf6','◷','Período mais constante',`${pd.n} · ${pd.k} de ${span} dias`,'')}${nightRow}<div class="ins">Sugestão: <span>proteja as ${PLU[bd]} das ${p2(bb*2)}h às ${p2(bb*2+2)}h</span> para o que for mais difícil.</div>`;
+  }
+  function weeksBody(){
+    const g=gate();if(g)return g;
+    const all=valid(),today=sod(new Date()),mon=shiftDay(today,-((today.getDay()+6)%7)),W=[];
+    for(let i=11;i>=0;i--){const st=shiftDay(mon,-7*i),en=shiftDay(st,7),ss=all.filter(s=>{const t=+new Date(s.end);return t>=+st&&t<+en});W.push({st,en,ms:ss.reduce((a,s)=>a+s.ms,0),days:new Set(ss.map(s=>keyDate(new Date(s.end)))).size,i})}
+    const withData=W.filter(w=>w.ms>0);if(withData.length<2)return `<div class="empty"><b>Ainda falta histórico de semanas.</b><p class="sub">Esta análise compara suas semanas entre si. Ela libera quando você tiver registros em pelo menos 2 semanas diferentes.</p></div>`;
+    const mxw=Math.max(...W.map(w=>w.ms)),best=W.find(w=>w.ms===mxw),sh=ms=>{const m=Math.round(ms/60000);return `${Math.floor(m/60)}h${p2(m%60)}`};
+    const bars=`<div class="wk">${W.map(w=>`<div class="${w===best?'best':w.i===0?'now':''}"><em>${w===best?sh(w.ms):''}</em><i style="height:${Math.max(3,Math.round(w.ms/mxw*108))}px"></i></div>`).join('')}</div><div class="hrl"><span>há 12 semanas</span><span>esta semana</span></div>`;
+    const dm=new Intl.DateTimeFormat('pt-BR',{month:'long'}),lab=w=>{const e=shiftDay(w.en,-1);return dm.format(w.st)===dm.format(e)?`${w.st.getDate()} a ${e.getDate()} de ${dm.format(e)}`:`${w.st.getDate()} de ${dm.format(w.st)} a ${e.getDate()} de ${dm.format(e)}`};
+    const top=withData.slice().sort((a,b)=>b.ms-a.ms).slice(0,3).map((w,i)=>`<div class="li"><span class="rk">${i+1}</span><div class="mid"><b>${lab(w)}</b><div class="sub">${w.days} de 7 dias ativos</div></div><span class="v">${fmt(w.ms)}</span></div>`).join('');
+    const dayT={},monT={};all.forEach(s=>{const e=new Date(s.end),k=keyDate(e),m=k.slice(0,7);dayT[k]=(dayT[k]||0)+s.ms;monT[m]=(monT[m]||0)+s.ms});
+    const bestDay=Math.max(...Object.values(dayT)),longest=Math.max(...all.map(s=>s.ms)),bestMon=Math.max(...Object.values(monT));
+    const prevW=W.filter(w=>w.i>0&&w.ms>0),now=W.find(w=>w.i===0);let vs='';
+    if(prevW.length>=2){const avg=prevW.reduce((a,w)=>a+w.ms,0)/prevW.length;vs=`<h3>Esta semana <em>VS SUA MÉDIA</em></h3><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="big" style="font-size:38px">${fmt(now.ms)}</div><span class="sub">média: ${fmt(avg)}</span></div><div class="pg"><i style="width:${Math.min(100,Math.round(now.ms/avg*100))}%"></i></div><div class="sub">${now.ms>=avg?'Você já passou a sua média.':`Faltam <b>${fmt(avg-now.ms)}</b> para igualar a sua média.`}</div>`}
+    const ins=best.days>=5?`<div class="ins">Sua melhor semana teve <span>${best.days} dias de registro.</span> Constância vence intensidade.</div>`:'';
+    return `${bars}<h3>Ranking <em>HORAS LÍQUIDAS</em></h3>${top}<div class="nums"><div><b>${fmt(bestDay)}</b><span>melhor dia</span></div><div><b>${fmt(longest)}</b><span>maior sessão</span></div><div><b>${fmt(bestMon)}</b><span>melhor mês</span></div></div>${vs}${ins}`;
+  }
+  window.d27View=v=>{view=v;render()};window.d27Cat=c=>{mcat=c;render()};
   extraPages10.desempenho27=function(){
-    return `<div class="d27"><button class="back" onclick="go('progress')">‹ Evolução</button><div class="k">DESEMPENHO</div><h1>Quando você<br>rende mais.</h1><div class="tabs">${['week','month','year'].map(p=>`<button class="${p===per?'on':''}" onclick="d27Per('${p}')">${PL[p]}</button>`).join('')}</div>${body()}</div>`;
+    const T={over:['Quando você<br>rende mais.',body],map:['Mapa<br>de foco.',mapBody],weeks:['Suas melhores<br>semanas.',weeksBody]};
+    const cats=[...new Set(valid().map(s=>s.cat||'Outros'))];
+    const sec=view==='over'?`<div class="pills">${['week','month','year'].map(p=>`<button class="${p===per?'on':''}" onclick="d27Per('${p}')">${PL[p]}</button>`).join('')}</div>`:view==='map'&&cats.length>1?`<div class="pills">${['Todas',...cats].map(c=>`<button class="${c===mcat?'on':''}" data-c="${esc(c)}" onclick="d27Cat(this.dataset.c)">${esc(c)}</button>`).join('')}</div>`:'<div style="height:18px"></div>';
+    return `<div class="d27"><button class="back" onclick="go('progress')">‹ Evolução</button><div class="k">DESEMPENHO</div><h1>${T[view][0]}</h1><div class="views">${[['over','Visão geral'],['map','Mapa de foco'],['weeks','Semanas']].map(([k,n])=>`<button class="${k===view?'on':''}" onclick="d27View('${k}')">${n}</button>`).join('')}</div>${sec}${T[view][1]()}</div>`;
   };
   const link=`<button class="d27link" onclick="go('desempenho27')"><span>${ic('chart')}</span><div class="t"><b>Desempenho</b><small>Seus melhores dias, horários e atividades</small></div><span>›</span></button>`;
   const evo27=evolution;evolution=function(){return link+evo27()};
