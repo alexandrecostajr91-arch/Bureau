@@ -1913,4 +1913,38 @@ html[data-palette] body main p{line-height:1.6!important}
 html[data-palette] body main :is(.row10,.v12row,.h37 .ms,.c30){padding-top:14px!important;padding-bottom:14px!important}
 html[data-palette] body main .tabs,html[data-palette] body main .ex20tabs,html[data-palette] body main .v13tabs{margin-top:22px!important;margin-bottom:22px!important}
 </style>
+<style id="v47">
+.goalmanage .del47,.del47{color:#ff6b5a!important;font-weight:700}
+html[data-palette] body .goalmanage{display:flex;flex-wrap:wrap;gap:22px;margin-top:22px}
+</style>
+<script>
+(function(){
+  /* V47 · excluir metas (individuais e de grupo) */
+  function busy(id){return timer.id===id&&(timer.start||timer.elapsed)}
+  function drop(id){state.tasks=state.tasks.filter(x=>x.id!==id);state.alarms=(state.alarms||[]).filter(a=>a.taskId!==id);
+    for(const g of state.groups||[])for(const q of g.goals||[])if(q.taskId===id)q.taskId=null}
+  window.deleteGoal47=function(id){
+    const t=state.tasks.find(x=>x.id===id);if(!t)return;
+    if(busy(id))return toast('Esta meta tem uma sessão em andamento ou pausada. Encerre e salve a sessão antes de excluir.');
+    if(!confirm('Excluir a meta "'+t.name+'"? Ela some da lista. As horas já registradas continuam no seu histórico.'))return;
+    drop(id);persist();closeModal();go('challenges');toast('Meta excluída.')};
+  window.deleteGroupGoal47=function(gid,qid){
+    const g=state.groups.find(x=>x.id===gid),q=g&&(g.goals||[]).find(x=>x.id===qid);if(!q)return;
+    if(q.taskId&&busy(q.taskId))return toast('A sua meta ligada a esta tem uma sessão em andamento ou pausada. Encerre e salve a sessão antes de excluir.');
+    if(!confirm('Excluir a meta "'+q.name+'" do grupo? A sua meta ligada a ela também será excluída. As horas já registradas continuam no histórico.'))return;
+    if(q.taskId)drop(q.taskId);
+    g.goals=g.goals.filter(x=>x.id!==qid);
+    for(const x of state.tasks.filter(t=>t.groupGoalId===qid))drop(x.id);
+    persist();closeModal();render();toast('Meta do grupo excluída.')};
+  const gw=goalWizard;
+  goalWizard=function(){gw();
+    try{if(editingGoal&&goalStep===0){const b=document.getElementById('modalbody');let m=b.querySelector('.goalmanage');
+      if(!m){m=document.createElement('div');m.className='goalmanage';b.appendChild(m)}
+      m.insertAdjacentHTML('beforeend',`<button type="button" class="linkbutton del47" onclick="deleteGoal47(${editingGoal})">Excluir meta</button>`)}}catch(e){}};
+  const gf=groupGoalForm6;
+  groupGoalForm6=function(id,qid){gf(id,qid);
+    try{const g=state.groups.find(g=>g.id===id),q=g&&(g.goals||[]).find(q=>q.id===qid);
+      if(q)document.getElementById('modalbody').insertAdjacentHTML('beforeend',`<div class="goalmanage"><button type="button" class="linkbutton del47" onclick="deleteGroupGoal47(${id},${qid})">Excluir meta do grupo</button></div>`)}catch(e){}};
+})();
+</script>
 </body></html>
