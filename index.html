@@ -448,7 +448,7 @@ function saveLetter10(e){e.preventDefault();let f=Object.fromEntries(new FormDat
 function readLetter10(id){let l=v10().letters.find(x=>x.id===id);modal(l.title,l.date>keyDate()?`<p>Esta carta estará disponível em ${pretty10(l.date)}. O bloqueio é apenas visual, não criptográfico.</p>`:`<p style="white-space:pre-wrap">${esc(l.body)}</p>`)}
 function onboard10(){modal('Personalize sua jornada',`<form onsubmit="saveOnboard10(event)"><p>Quais áreas você quer desenvolver? Escolha as que importam agora.</p><div class="v10checks">${areas10.map(a=>`<label><input type="checkbox" name="areas" value="${esc(a[0])}" ${v10().onboard.includes(a[0])?'checked':''}> ${ic(a[1])} ${esc(a[2])}</label>`).join('')}</div>${foot('Ver meu plano')}</form>`)}
 function saveOnboard10(e){e.preventDefault();v10().onboard=new FormData(e.target).getAll('areas');persist();modal('Seu ponto de partida',`<p>Escolha uma meta para configurar. Você controla a intensidade e os dias de descanso.</p>${areas10.filter(a=>v10().onboard.includes(a[0])).map(a=>row10(a[1],a[0],a[2],action10('Configurar',`closeModal();openCreate(${a[3]})`))).join('')||empty10('Selecione ao menos uma área para receber sugestões.')}<button class="secondary" onclick="closeModal();go('purpose10')">Definir meu propósito</button>`)}
-function mission10(){let t=state.tasks.find(t=>t.id===timer.id&&(timer.start||timer.elapsed))||state.tasks.find(t=>eligible(t)&&!done(t)&&t.proof==='Cronômetro');let a=state.tasks.filter(t=>eligible(t)&&!done(t));return head10('FOCUS · MODO MISSÃO','Uma coisa de cada vez.','Proteja sua atenção. O próximo passo é o que importa.')+`<div class="v10hero v10focus"><small>${esc(t?.name||'SESSÃO DE FOCO')}</small><h2>${esc(timer.subject||t?.cat||'Pronto para começar?')}</h2><div class="v10dial"><div><b id="missionClock10">${fmt(timeMs())}</b><small>TEMPO LÍQUIDO</small></div></div><p>${esc(state.profile.goal||'Seu esforço constrói o seu futuro.')}</p><div class="actions">${t?action10(timer.start||timer.elapsed?'Retomar sessão':'Iniciar sessão',`openTimer(${t.id})`,'clock',true):action10('Configurar estudo','openCreate(0)','plus',true)}${action10('Pomodoro','pomForm10()','clock')}</div></div>`+section10('Próximos compromissos',a.map(t=>row10(t.icon,t.name,progressText(t),action10('Iniciar',`proof(${t.id})`))).join('')||empty10('Tudo em dia. Aproveite seu descanso.'))+section10('Sala de foco',`<p>Convide amigos e prepare uma sessão coletiva. A presença ao vivo depende da versão online.</p>${state.groups.map(g=>row10('users',g.name,'Sala local · participantes remotos não conectados',action10('Abrir',`room10(${g.id})`))).join('')||empty10('Crie uma comunidade para organizar sessões em grupo.')}`)}
+function mission10(){let t=state.tasks.find(t=>t.id===timer.id&&(timer.start||timer.elapsed))||state.tasks.find(t=>eligible(t)&&!done(t)&&t.proof==='Cronômetro');let a=state.tasks.filter(t=>eligible(t)&&!done(t));return head10('FOCUS · MODO MISSÃO','Uma coisa de cada vez.','Proteja sua atenção. O próximo passo é o que importa.')+`<div class="v10hero v10focus"><small>${esc(t?.name||'SESSÃO DE FOCO')}</small><h2>${esc(timer.subject||t?.cat||'Pronto para começar?')}</h2>${window.ring44?ring44(cur,cat):`<div class="v10dial"><div><b id="missionClock10">${fmt(timeMs())}</b><small>TEMPO LÍQUIDO</small></div></div>`}<p>${esc(state.profile.goal||'Seu esforço constrói o seu futuro.')}</p><div class="actions">${t?action10(timer.start||timer.elapsed?'Retomar sessão':'Iniciar sessão',`openTimer(${t.id})`,'clock',true):action10('Configurar estudo','openCreate(0)','plus',true)}${action10('Pomodoro','pomForm10()','clock')}</div></div>`+section10('Próximos compromissos',a.map(t=>row10(t.icon,t.name,progressText(t),action10('Iniciar',`proof(${t.id})`))).join('')||empty10('Tudo em dia. Aproveite seu descanso.'))+section10('Sala de foco',`<p>Convide amigos e prepare uma sessão coletiva. A presença ao vivo depende da versão online.</p>${state.groups.map(g=>row10('users',g.name,'Sala local · participantes remotos não conectados',action10('Abrir',`room10(${g.id})`))).join('')||empty10('Crie uma comunidade para organizar sessões em grupo.')}`)}
 function room10(id){let g=state.groups.find(g=>g.id===id);modal('Sala de foco · '+g.name,`<p>Presença local, sem simular amigos online.</p>${row10('clock',state.profile.name,timer.start?'Em foco neste dispositivo':'Disponível',action10('Minha sessão',"closeModal();go('mission10')"))}${action10('Planejar encontro',`eventForm10(${id})`,'calendar')}`)}
 function pomForm10(){let p=v10().pom;modal('Pomodoro',`<p>Temporizador de concentração. Para registrar progresso de estudo, utilize o cronômetro vinculado à meta.</p><div class="v10pom" id="pomClock10">${fmt(p.end?Math.max(0,p.end-Date.now()):p.remaining||p.minutes*60000)}</div>${field('Duração em minutos',`<input id="pomMinutes10" type="number" min="1" max="180" value="${p.minutes}" ${p.end?'disabled':''}>`)}<div class="actions">${action10(p.end?'Pausar':'Iniciar / retomar','togglePom10()','clock',true)}${action10('Zerar','resetPom10()','x')}</div>`)}
 function togglePom10(){let p=v10().pom;if(p.end){p.remaining=Math.max(0,p.end-Date.now());p.end=0}else{let n=Number(document.getElementById('pomMinutes10').value);if(!Number.isFinite(n)||n<1||n>180)return toast('Escolha de 1 a 180 minutos.');if(n!==p.minutes)p.remaining=0;p.minutes=n;p.end=Date.now()+(p.remaining||n*60000);p.remaining=0;armSound()}persist();pomForm10()}
@@ -1088,7 +1088,7 @@ render();
     setTimeout(()=>{const c=document.querySelector('.h26tabs'),e=c&&c.querySelector('.on');if(c&&e)c.scrollLeft=e.offsetLeft-(c.clientWidth-e.clientWidth)/2},30);
     return head10('FOCUS · MODO MISSÃO','Uma coisa de cada vez.','Proteja sua atenção. O próximo passo é o que importa.')
       +pick
-      +`<div class="v10hero v10focus"><small>${label}</small><h2>${title}</h2><div class="v10dial"><div><b id="missionClock10">${fmt(timeMs())}</b><small>TEMPO LÍQUIDO</small></div></div><p>${note}</p><div class="actions">${acts}</div></div>`
+      +`<div class="v10hero v10focus"><small>${label}</small><h2>${title}</h2>${window.ring44?ring44(cur,cat):`<div class="v10dial"><div><b id="missionClock10">${fmt(timeMs())}</b><small>TEMPO LÍQUIDO</small></div></div>`}<p>${note}</p><div class="actions">${acts}</div></div>`
       +section10('Horas líquidas · '+esc(cat),totalsHTML(cat))
       +(isStudy?section10('Meu ciclo de estudos',rows,`<span style="display:flex;gap:8px;flex-wrap:wrap">${n?action10('Editar','f25Edit()','settings'):''}${action10('Adicionar','f25AddForm()','plus',!n)}</span>`):'')
       +section10('Horas por atividade',byCatHTML())
@@ -1859,6 +1859,35 @@ html[data-palette] body .modal input[type=date],html[data-palette] body .modal i
     try{const g=state.groups.find(g=>g.id===id),q=g&&(g.goals||[]).find(q=>q.id===qid);
       if(q&&q.taskId&&state.tasks.some(t=>t.id===q.taskId)){document.getElementById('modalbody').insertAdjacentHTML('afterbegin',`<div class="tiny" style="margin-bottom:14px;line-height:1.4">Quantidade e unidade são definidas pelo grupo. Para mudar tudo do seu jeito: <button type="button" class="linkbutton" style="font-weight:800" onclick="personalGoal40(${q.taskId})">tornar meta pessoal</button>.</div>`)}}catch(e){}
   };
+})();
+</script>
+<style id="v44">
+html[data-palette] body .v10focus{position:relative;overflow:visible;background:none!important;box-shadow:none!important;border:0!important;padding:6px 0 0!important;display:block!important;text-align:center}
+html[data-palette] body .v10focus::before{content:"";position:absolute;left:50%;top:150px;width:440px;height:440px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,122,26,.28),rgba(255,122,26,0) 65%);pointer-events:none;z-index:0}
+html[data-palette] body .v10focus>*{position:relative;z-index:1}
+html[data-palette] body .v10focus>small,html[data-palette] body .v10focus>h2{display:none!important}
+.r44{position:relative;width:min(72vw,270px);aspect-ratio:1;margin:10px auto 4px}
+.r44 svg{position:absolute;inset:0;width:100%;height:100%;fill:none;transform:rotate(-90deg)}
+.r44 .bg{stroke:var(--line)}.r44 .fg{stroke:var(--id-energy);transition:stroke-dashoffset .9s linear}
+.r44 .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 34px}
+html[data-palette] body .r44 .c small{display:block;margin:0;font-size:10px;letter-spacing:.16em;font-weight:800;color:var(--muted)!important;text-transform:uppercase;white-space:nowrap}
+html[data-palette] body .r44 #missionClock10{font-size:40px!important;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1}
+html[data-palette] body .r44 .g{font-size:12px;color:var(--muted)!important}
+html[data-palette] body .v10focus .actions{display:flex!important;flex-direction:column;align-items:stretch;gap:14px;margin-top:22px}
+html[data-palette] body .v10focus .actions>*:first-child{width:100%;justify-content:center;padding:18px 20px!important;font-size:18px!important;border-radius:30px!important}
+html[data-palette] body .v10focus .actions>*:not(:first-child){align-self:center}
+</style>
+<script>
+(function(){
+  /* V44 · cronômetro em anel (progresso da meta do dia) */
+  const C=2*Math.PI*145;const hm=ms=>{const m=Math.round(ms/60000),h=Math.floor(m/60),r=m%60;return h?(r?h+'h'+String(r).padStart(2,'0'):h+'h'):m+'min'};
+  function todayMs(cur){if(!cur)return 0;const k=keyDate();let ms=state.sessions.filter(s=>s.taskId===cur.id&&keyDate(new Date(s.end))===k).reduce((a,s)=>a+s.ms,0);if(timer.id===cur.id)ms+=timeMs();return ms}
+  function goalMs(cur){return cur&&cur.unit==='min'&&cur.target>0?cur.target*60000:0}
+  window.ring44=function(cur,cat){
+    const g=goalMs(cur),d=todayMs(cur),p=g?Math.min(1,d/g):0;
+    const gl=g?`Meta de hoje: ${hm(g)} · ${Math.round(100*d/g)}%`:`Hoje: ${hm(d)}`;
+    return `<div class="r44"><svg viewBox="0 0 310 310"><circle class="bg" cx="155" cy="155" r="145" stroke-width="10"/><circle class="fg" id="ring44" cx="155" cy="155" r="145" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-p)}" data-cur="${cur?cur.id:''}"/></svg><div class="c"><small>${esc(cat||'Foco')} · tempo líquido</small><b id="missionClock10">${fmt(timeMs())}</b><span class="g" id="ringGoal44">${gl}</span></div></div>`};
+  setInterval(()=>{if(page!=='mission10')return;const r=document.getElementById('ring44');if(!r)return;const cur=state.tasks.find(t=>t.id===Number(r.dataset.cur)),g=goalMs(cur),d=todayMs(cur);if(!g)return;r.setAttribute('stroke-dashoffset',C*(1-Math.min(1,d/g)));const e=document.getElementById('ringGoal44');if(e)e.textContent=`Meta de hoje: ${hm(g)} · ${Math.round(100*d/g)}%`},1000);
 })();
 </script>
 </body></html>
