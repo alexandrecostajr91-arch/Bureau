@@ -1902,4 +1902,15 @@ html[data-palette] body .v10focus ~ section p{line-height:1.7!important}
   setInterval(()=>{if(page!=='mission10')return;const r=document.getElementById('ring44');if(!r)return;const cur=state.tasks.find(t=>t.id===Number(r.dataset.cur)),g=goalMs(cur),d=todayMs(cur);if(!g)return;r.setAttribute('stroke-dashoffset',C*(1-Math.min(1,d/g)));const e=document.getElementById('ringGoal44');if(e)e.textContent=`Meta de hoje: ${hm(g)} · ${Math.round(100*d/g)}%`},1000);
 })();
 </script>
+<style id="v46">
+/* V46 · espaçamento geral */
+html[data-palette] body main .v12enter>*+*{margin-top:30px!important}
+html[data-palette] body main :is(.h37,.e37,.p37)>*+*{margin-top:30px!important}
+html[data-palette] body main :is(.v12section,.v10section,.ex20section)>*+*{margin-top:18px!important}
+html[data-palette] body main :is(.v12section,.v10section,.ex20section){margin-top:48px!important}
+html[data-palette] body main :is(h2,h3){margin-bottom:14px!important}
+html[data-palette] body main p{line-height:1.6!important}
+html[data-palette] body main :is(.row10,.v12row,.h37 .ms,.c30){padding-top:14px!important;padding-bottom:14px!important}
+html[data-palette] body main .tabs,html[data-palette] body main .ex20tabs,html[data-palette] body main .v13tabs{margin-top:22px!important;margin-bottom:22px!important}
+</style>
 </body></html>
