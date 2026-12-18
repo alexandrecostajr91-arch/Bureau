@@ -2082,4 +2082,96 @@ html body .v3focusstrip b,html body .v3focusstrip strong{font-size:15px!importan
 html body:has(.v3focusstrip) main{padding-bottom:150px!important}
 html body .bottomnav{box-shadow:none!important}
 </style>
+<style id="v55">
+.o37 .twin{display:flex;gap:10px;margin-top:16px}.o37 .twin button{flex:1;border:0;border-radius:99px;padding:13px;font:inherit;font-weight:800;font-size:14px}
+.o37 .del{display:block;width:100%;background:none;border:0;font:inherit;font-weight:700;padding:16px 0 0;text-align:left}
+.o37 .ln{margin-top:12px}
+@media print{.bottomnav,.v3focusstrip,header,.top,.back,.cta,.twin,.del,#modalback,button{display:none!important}body,main{background:#fff!important;color:#000!important}.o37 *{color:#000!important}}
+</style>
+<script id="s55">
+(()=>{
+const D=()=>{const v=v10();v.d55??={};const x=v.d55;x.abst??=[];x.noite??={};x.comida??={goal:2000,log:{}};x.folga??=[];x.foco??={};x.autobk??=0;return x};
+const K=()=>keyDate(),DAYS=['Seg','Ter','Qua','Qui','Sex','Sáb','Dom'],nf=n=>String(Math.round(n*10)/10).replace('.',','),
+ dlab=d=>DAYS[(d.getDay()+6)%7],last=n=>{const a=[];for(let i=n-1;i>=0;i--){const d=shiftDay(new Date(),-i);a.push([d,keyDate(d)])}return a},
+ cols=l=>{const mx=Math.max(1,...l.map(x=>x[1]));return `<div class="cols">${l.map(([lab,v,t])=>`<div class="${t?'t':''}"><i style="height:${v?Math.max(6,Math.round(v/mx*76)):6}px;${v?'':'background:var(--panel2)'}"></i><span>${lab}</span></div>`).join('')}</div>`},
+ back=(t='Explorar',p='hub10')=>`<button class="back" onclick="go('${p}')">‹ ${t}</button>`,
+ daysBetween=(a,b)=>Math.max(0,Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5));
+/* ---------- FOLGA (congelar dia) ---------- */
+const monthKey=k=>k.slice(0,7);
+window.folgaUsed55=()=>D().folga.filter(k=>monthKey(k)===monthKey(K())).length;
+window.folga55=function(back){const k=keyDate(back?shiftDay(new Date(),-1):new Date()),f=D().folga;
+ if(dayActive(k)){toast('Esse dia já está ativo. Não precisa de folga.');return}
+ if(f.includes(k)){toast('Folga já usada nesse dia.');return}
+ if(folgaUsed55()>=2){toast('Você já usou as 2 folgas deste mês.');return}
+ f.push(k);persist();toast('Folga registrada. Sua sequência continua.');render()};
+const streakOld=streak;
+streak=function(){const f=new Set(D().folga);let n=0,d=new Date();if(!dayActive(keyDate(d)))d=shiftDay(d,-1);let g=0;while(g++<3660){const k=keyDate(d);if(dayActive(k))n++;else if(f.has(k)){}else break;d=shiftDay(d,-1)}return n};
+/* ---------- DIAS LIMPOS ---------- */
+const clean=a=>daysBetween(a.since,K());
+window.abstForm55=function(){modal('Novo hábito a evitar',`<form onsubmit="abstSave55(event)">${field('O que você quer evitar','<input name="n" required maxlength="40" placeholder="Ex.: açúcar, cigarro, redes sociais">')}${foot('Começar hoje')}</form>`)};
+window.abstSave55=function(e){e.preventDefault();const n=new FormData(e.target).get('n').trim();if(!n)return;D().abst.push({id:Date.now(),n,since:K(),best:0,checks:[]});persist();closeModal();render()};
+window.abstOk55=function(id){const a=D().abst.find(x=>x.id==id);if(!a)return;if(!a.checks.includes(K()))a.checks.push(K());persist();toast('Anotado. Mais um dia limpo.');render()};
+window.abstFail55=function(id){const a=D().abst.find(x=>x.id==id);if(!a)return;if(!confirm('Registrar recaída? A contagem volta para zero, mas o seu recorde fica guardado.'))return;a.best=Math.max(a.best||0,clean(a));a.since=K();a.checks=[];persist();render()};
+window.abstDel55=function(id){if(!confirm('Excluir este hábito?'))return;D().abst=D().abst.filter(x=>x.id!=id);persist();render()};
+extraPages10.abster55=function(){const l=D().abst;
+ return `<div class="o37">${back()}<div class="k">DIAS LIMPOS</div><h1>O que você deixou para trás.</h1><div class="sb">Conte os dias sem o que quer evitar. Recaiu? Recomece sem culpa.</div>
+ <button class="cta" onclick="abstForm55()">Novo hábito a evitar</button>
+ ${l.length?l.map(a=>{const c=clean(a),b=Math.max(a.best||0,c),ok=a.checks.includes(K());return `<h3>${esc(a.n)}</h3><div class="big" style="color:var(--id-energy,#d8fa56)">${c}<span style="font-size:15px;letter-spacing:0;color:var(--muted);font-weight:700"> ${c===1?'dia':'dias'}</span></div><div class="sb" style="margin-top:6px">Recorde: ${b} ${b===1?'dia':'dias'}</div><div class="twin"><button style="background:${ok?'var(--panel2)':'var(--id-energy,#d8fa56)'};color:${ok?'var(--muted)':'#12160c'}" onclick="abstOk55(${a.id})">${ok?'Anotado hoje':'Mantive hoje'}</button><button style="background:var(--panel2);color:var(--text)" onclick="abstFail55(${a.id})">Recaí</button></div><button class="del" style="color:var(--muted)" onclick="abstDel55(${a.id})">Excluir</button>`}).join(''):'<div class="sb" style="margin-top:22px">Nenhum hábito ainda. Escolha algo para deixar de fazer e comece a contar.</div>'}</div>`};
+/* ---------- FECHAMENTO DO DIA ---------- */
+const HUM=['','Pesado','Cansativo','Normal','Bom','Ótimo'];
+window.noiteForm55=function(){const n=D().noite[K()]||{};modal('Fechamento do dia',`<form onsubmit="noiteSave55(event)">${field('Como foi o dia','<select name="h">'+[5,4,3,2,1].map(i=>`<option value="${i}" ${(n.h||3)==i?'selected':''}>${i} · ${HUM[i]}</option>`).join('')+'</select>')}${field('Cumpri o plano','<select name="p">'+['Sim','Em parte','Não'].map(o=>`<option ${n.p===o?'selected':''}>${o}</option>`).join('')+'</select>')}${field('Uma coisa boa de hoje','<input name="b" maxlength="120" value="'+esc(n.b||'')+'">')}${field('Melhorar amanhã','<input name="m" maxlength="120" value="'+esc(n.m||'')+'">')}${foot('Salvar')}</form>`)};
+window.noiteSave55=function(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));D().noite[K()]={h:+f.h,p:f.p,b:f.b.trim(),m:f.m.trim(),at:Date.now()};persist();closeModal();toast('Dia fechado. Bom descanso.');render()};
+extraPages10.noite55=function(){const N=D().noite,n=N[K()],wk=last(7).map(([d,k])=>[dlab(d),(N[k]||{}).h||0,k===K()]),vals=wk.map(x=>x[1]).filter(Boolean),avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0,
+ hist=Object.entries(N).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,6);
+ return `<div class="o37">${back()}<div class="k">FECHAMENTO DO DIA</div><h1>${n?`Hoje foi <span>${HUM[n.h].toLowerCase()}</span>.`:'Como foi o seu dia?'}</h1><div class="sb">${n?`Plano cumprido: ${esc(n.p)}.`:'Dois minutos antes de dormir mudam a semana.'}</div>
+ <button class="cta" onclick="noiteForm55()">${n?'Editar o fechamento':'Fazer o fechamento de hoje'}</button>
+ <h3>Humor · últimos 7 dias</h3>${cols(wk)}<div class="sb" style="margin-top:6px">${vals.length?`Média <b style="color:var(--id-brand)">${nf(avg)}</b> de 5.`:'Sem registros ainda.'}</div>
+ ${hist.length?`<h3>Registros recentes</h3>${hist.map(([k,x])=>`<div class="pr"><div class="t"><span>${k.slice(8)}/${k.slice(5,7)}</span><i>${HUM[x.h]} · ${esc(x.p)}</i></div>${x.b?`<div class="sb">+ ${esc(x.b)}</div>`:''}${x.m?`<div class="sb">→ ${esc(x.m)}</div>`:''}</div>`).join('')}`:''}</div>`};
+/* ---------- ALIMENTAÇÃO ---------- */
+const C=()=>D().comida;
+window.comidaForm55=function(){modal('Refeição',`<form onsubmit="comidaSave55(event)">${field('O que você comeu','<input name="n" required maxlength="50" placeholder="Ex.: arroz, feijão e frango">')}${field('Calorias (opcional)','<input name="k" type="number" min="0" max="5000" inputmode="numeric">')}${foot('Salvar')}</form>`)};
+window.comidaSave55=function(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target)),L=C().log;(L[K()]??=[]).push({id:Date.now(),n:f.n.trim(),k:+f.k||0});persist();closeModal();render()};
+window.comidaDel55=function(id){const L=C().log;L[K()]=(L[K()]||[]).filter(x=>x.id!=id);persist();render()};
+window.comidaGoal55=function(e){e.preventDefault();const v=+new FormData(e.target).get('g');if(v>=500)C().goal=Math.round(v);persist();closeModal();render()};
+extraPages10.comida55=function(){const c=C(),L=c.log,tot=k=>(L[k]||[]).reduce((a,x)=>a+x.k,0),t=tot(K()),m=L[K()]||[],pct=Math.min(100,t/c.goal*100),wk=last(7).map(([d,k])=>[dlab(d),tot(k),k===K()]);
+ return `<div class="o37">${back()}<div class="k">ALIMENTAÇÃO</div><h1>Hoje: <span>${t}</span> de ${c.goal} kcal</h1><div class="sb">${t?(t>c.goal?`Passou ${t-c.goal} kcal da meta.`:`Faltam ${c.goal-t} kcal.`):'Registre o que comer. Calorias são opcionais.'}</div><div class="ln"><i style="width:${pct}%"></i></div>
+ <button class="cta" onclick="comidaForm55()">Registrar refeição</button>
+ ${m.length?`<h3>Hoje</h3>${m.map(x=>`<div class="row"><b>${esc(x.n)}</b><span class="r" style="color:var(--muted)">${x.k?x.k+' kcal':''}</span><button class="back" style="padding:0 0 0 8px;color:var(--muted)" onclick="comidaDel55(${x.id})" aria-label="Remover">×</button></div>`).join('')}`:''}
+ <h3>Últimos 7 dias (kcal)</h3>${cols(wk)}
+ <button class="del" style="color:var(--id-brand)" onclick="modal('Meta diária de calorias',\`<form onsubmit=comidaGoal55(event)>\${field('Calorias por dia','<input name=g type=number min=500 max=6000 value=${c.goal}>')}\${foot('Salvar')}</form>\`)">Alterar a meta (${c.goal} kcal)</button></div>`};
+/* ---------- REVISÃO DA SEMANA ---------- */
+const mondayKey=off=>{const t=new Date(),m=shiftDay(t,-((t.getDay()+6)%7)+off*7);return keyDate(m)};
+const stat=(a,b)=>{let metas=0,ms=0,dias=0,best=[0,'—'];for(let i=a;i<=b;i++){const d=shiftDay(new Date(),-i),k=keyDate(d),h=dayHistory(k).length,s=daySessions(k).reduce((x,y)=>x+y.ms,0);metas+=h;ms+=s;if(dayActive(k))dias++;if(h*1e7+s>best[0])best=[h*1e7+s,dlab(d)]}return{metas,h:ms/36e5,dias,best:best[1]}};
+window.focoSave55=function(e){e.preventDefault();const v=new FormData(e.target).get('f').trim();D().foco[mondayKey(1)]=v;persist();toast('Foco da próxima semana guardado.');render()};
+const dif=(a,b,u)=>{const d=a-b;return `<small style="color:${d>=0?'var(--id-energy,#d8fa56)':'#ff9a6a'}">${d>=0?'+':''}${nf(d)}${u} vs semana anterior</small>`};
+extraPages10.semana55=function(){const a=stat(0,6),b=stat(7,13),N=D().noite,hv=last(7).map(x=>(N[x[1]]||{}).h).filter(Boolean),hm=hv.length?hv.reduce((x,y)=>x+y,0)/hv.length:0,foco=D().foco[mondayKey(0)],prox=D().foco[mondayKey(1)]||'',used=folgaUsed55();
+ const box=(v,l,d)=>`<div><div class="big" style="font-size:30px">${v}</div><div class="sb">${l}</div>${d||''}</div>`;
+ return `<div class="o37">${back()}<div class="k">REVISÃO DA SEMANA</div><h1>Seus últimos <span>7 dias</span>.</h1><div class="sb">${a.dias} de 7 dias ativos · melhor dia: ${a.best}</div>
+ ${foco?`<h3>Foco desta semana</h3><div style="font-size:15px;line-height:1.4">${esc(foco)}</div>`:''}
+ <h3>Números</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:26px 14px">${box(a.metas,'metas cumpridas',dif(a.metas,b.metas,''))}${box(nf(a.h)+' h','de foco',dif(a.h,b.h,' h'))}${box(a.dias,'dias ativos',dif(a.dias,b.dias,''))}${box(hv.length?nf(hm):'—','humor médio (de 5)','')}</div>
+ <h3>Foco da próxima semana</h3><form onsubmit="focoSave55(event)"><input name="f" maxlength="90" value="${esc(prox)}" placeholder="Uma frase: o que importa mais" style="width:100%;padding:12px 14px;border-radius:12px;border:0;background:var(--panel2);color:var(--text);font:inherit"><button class="cta" style="margin-top:12px">Guardar foco</button></form>
+ <h3>Folgas</h3><div class="sb">Uma folga mantém a sequência sem contar como dia ativo. Você tem ${2-used} de 2 neste mês.</div><div class="twin"><button style="background:var(--panel2);color:var(--text)" onclick="folga55(false)">Folga hoje</button><button style="background:var(--panel2);color:var(--text)" onclick="folga55(true)">Folga ontem</button></div>
+ <button class="del" style="color:var(--id-brand)" onclick="window.print()">Salvar esta revisão em PDF</button></div>`};
+/* ---------- DADOS E BACKUP ---------- */
+const KEY='invicto-proto-v10',BK='inv-autobk55';
+window.autoBk55=function(force){try{const d=D();if(force||Date.now()-d.autobk>864e5){const raw=localStorage.getItem(KEY);localStorage.setItem(BK,JSON.stringify({at:Date.now(),data:raw}));d.autobk=Date.now();persist();return true}}catch(e){return false}return false};
+window.bkNow55=function(){toast(autoBk55(true)?'Backup salvo neste aparelho.':'Não foi possível salvar o backup.');render()};
+window.bkRestore55=function(){let o;try{o=JSON.parse(localStorage.getItem(BK))}catch(e){}if(!o||!o.data){toast('Nenhum backup automático encontrado.');return}
+ if(!confirm('Restaurar o backup de '+new Date(o.at).toLocaleString('pt-BR')+'? Isso troca os dados atuais por essa cópia.'))return;try{localStorage.setItem(KEY,o.data);location.reload()}catch(e){toast('Falha ao restaurar.')}};
+extraPages10.dados55=function(){let o=null;try{o=JSON.parse(localStorage.getItem(BK))}catch(e){}
+ return `<div class="o37">${back()}<div class="k">DADOS E BACKUP</div><h1>Seus dados, <span>protegidos</span>.</h1><div class="sb">Uma cópia automática é guardada neste aparelho a cada 24 horas, para o caso de algo dar errado.</div>
+ <h3>Último backup automático</h3><div style="font-size:15px">${o?new Date(o.at).toLocaleString('pt-BR'):'Ainda não há backup.'}</div>
+ <button class="cta" onclick="bkNow55()">Fazer backup agora</button>
+ <button class="del" style="color:var(--id-brand)" onclick="bkRestore55()">Restaurar o último backup</button>
+ <h3>Relatório</h3><div class="sb">No iPhone: toque em Compartilhar › Imprimir, ou escolha Salvar em Arquivos.</div><button class="del" style="color:var(--id-brand)" onclick="window.print()">Exportar em PDF</button>
+ <div class="sb" style="margin-top:22px">Para sincronizar entre aparelhos, entre na sua conta em Perfil › Conta e nuvem.</div></div>`};
+setTimeout(()=>autoBk55(false),4000);
+/* ---------- CATÁLOGO ---------- */
+const add=(sec,items)=>{let s=ui11catalog.find(x=>x[0]===sec);if(!s){s=[sec,[]];ui11catalog.push(s)}items.forEach(it=>{if(!s[1].some(x=>x[0]===it[0]))s[1].push(it)})};
+add('Disciplina e rotina',[['semana55','Revisão da semana','chart','Números, foco e folgas'],['noite55','Fechamento do dia','check','Humor e aprendizado da noite'],['abster55','Dias limpos','flame','Conte dias sem o que quer evitar']]);
+add('Meu desenvolvimento',[['comida55','Alimentação','target','Refeições e calorias do dia']]);
+add('Preferências',[['dados55','Dados e backup','settings','Backup automático e PDF']]);
+})();
+
+</script>
 </body></html>
